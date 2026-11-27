@@ -1,8 +1,10 @@
 # Informe estratégico: másteres en Europa para un Grado en Matemáticas y el impacto de la IA
 
 **Fecha:** 27 de noviembre de 2026
-**Base de datos:** `resultados/BASE_DATOS_MASTERS_EUROPA.csv` (53 programas, sin duplicados)
-**Bloques:** España (15) · Reino Unido e Irlanda (14) · DACH (12) · Benelux y Nórdicos (12)
+**Base de datos:** `resultados/BASE_DATOS_MASTERS_EUROPA.csv` (92 programas, sin duplicados)
+**Bloques:** España (30) · Reino Unido e Irlanda (14) · DACH (12) · Benelux y Nórdicos (12) · Italia (7) · Francia (6) · Portugal (5) · Europa Central y Oriental (6)
+
+> Las secciones 1 a 4 se escribieron sobre los 53 programas iniciales. La sección 5 resume lo que aporta la ampliación (España regional y Europa de tamaño medio-alto).
 
 ---
 
@@ -204,3 +206,65 @@ Escala usada en la base de datos:
    - 1-2 "híbridos joya" (ETH STP, UPF SMC, Chalmers CAS).
    - Reino Unido solo si el objetivo es *quant* en Londres o hay financiación.
 5. **Antes de enviar cualquier solicitud**, revisa las celdas marcadas como *Verificar en web* en la base de datos, sobre todo tasas no UE y fechas 2027-28.
+
+---
+
+## 5. Ampliación: España regional y Europa de tamaño medio-alto
+
+### 5.1 España: Galicia (USC, UDC, UVigo) y otras regiones
+
+El sistema gallego funciona **en red**: varios másteres son interuniversitarios y se imparten entre las tres universidades gallegas, a veces junto con universidades madrileñas.
+
+| Máster | Universidades | Interés para un matemático |
+|---|---|---|
+| Técnicas Estadísticas | USC + UDC + UVigo | Máster de estadística e investigación operativa de referencia en el noroeste, con prácticas en empresa |
+| Matemática Industrial (M2i) | USC (coordina) + UDC + UVigo + UC3M + UPM | Simulación numérica y modelización para la industria. Distinguido como "máster excelente" por la Xunta |
+| Matemáticas | USC | Vía investigadora (Álgebra, Análisis, Geometría). Plan nuevo desde 2026/27 y modalidad virtual síncrona |
+| Inteligencia Artificial | UDC (coordina) + USC + UVigo | Íntegramente en inglés (B1 mínimo, B2 recomendado) |
+| Big Data | USC + Universidad de Murcia | Datos masivos, 60 ECTS |
+| Bioinformática para Ciencias de la Salud | UDC | Bio-datos con enfoque biomédico |
+
+**Precios.** No se ha encontrado un precio oficial para estos másteres. Los agregadores dan unos **836 EUR** por el primer año, o 1.253,70 EUR según la fuente. Si se confirma, Galicia sería **la opción pública más barata de España** para másteres cuantitativos.
+
+**Resto de España:**
+- **País Vasco y Aragón:** el máster de Modelización e Investigación Matemática, Estadística y Computación lo coordina la UPV/EHU y participan Zaragoza y La Laguna, entre otras. El primer cuatrimestre se cursa en Leioa y el segundo en Zaragoza. Cuesta unos 2.130 EUR.
+- **Andalucía** (admisión por Distrito Único Andaluz):
+  - Estadística Avanzada y Ciencia de Datos (US, 30 plazas).
+  - Estadística Aplicada (UGR, 50 plazas, también online).
+  - Matemáticas, interuniversitario andaluz: UMA, UGR y otras.
+  - Precios por crédito de los más bajos del país: 13,68 EUR/crédito en la UMA.
+- **Valencia:** Investigación Matemática (UV + UPV, 10 plazas, unos 2.120 EUR).
+- **Finanzas cuantitativas públicas:** QFB (UCM + UV + UPV/EHU + UCLM). Cuesta unos 3.600 EUR, tiene 10 plazas por sede y rota entre Bilbao o Valencia y Madrid.
+- **Privadas destacadas:**
+  - CUNEF (Ciencia de Datos e IA): precio no publicado.
+  - Universidad de Navarra (Big Data Science): depósito de 3.000 EUR y beca del 20 %.
+  - Comillas ICAI (Big Data): unos 15.302 EUR según agregadores.
+
+### 5.2 Europa de tamaño medio-alto: las mejores relaciones calidad/precio
+
+| Máster | Universidad (país) | Coste orientativo UE | Comentario |
+|---|---|---|---|
+| Stochastics and Data Science | Torino (IT) | 156-2.800 EUR/año según renta | Probabilidad avanzada y ciencia de datos a precio casi simbólico |
+| Mathematics (2nd cycle) | Bologna (IT) | Según ISEE | La universidad más antigua de Europa, itinerario en inglés |
+| Data Science | Padova (IT) | Hasta 2.739 EUR/año | 100 exenciones totales de matrícula para programas en inglés |
+| Mathematical Engineering | Politecnico di Milano (IT) | ≈900-3.900 EUR/año | Estadística, finanzas cuantitativas y computación |
+| MSIAM | Grenoble (FR) | 255 EUR/año | Matemática aplicada de alto nivel a tarifa nacional francesa |
+| M2 MVA | Paris-Saclay / ENS (FR) | 255 EUR + CVEC | El M2 de ML más prestigioso de Francia. Muy selectivo |
+| Quantitative and Computational Biology | Trento (IT) | 340-3.400 EUR | Joya oculta en biología computacional |
+| Financial and Insurance Mathematics | Charles University (CZ) | 4.000 EUR/año | Actuarial en Praga, con becas de matrícula muy generosas |
+| Applied Mathematics | ELTE (HU) | 4.190 EUR/semestre | Escuela húngara de matemática discreta y probabilidad |
+| Machine Learning | Varsovia (PL) | Gratuito según agregador | Centro de investigación en IA de Europa del Este |
+
+### 5.3 Cambios de criterio a tener en cuenta
+
+- **Italia.** La matrícula pública depende del **ISEE**, la declaración de renta familiar. Un estudiante español sin ISEE equivalente puede acabar pagando el tramo máximo. Conviene preparar con antelación la documentación de renta.
+- **Francia.** En 2026-27 un estudiante UE paga 255 EUR más 105 EUR de CVEC. El estudiante no UE paga 3.950 EUR, y desde 2026-27 las universidades tienen límites para eximirle (30 % de los extranjeros en 2026-27 y 25 % en 2027-28). Muchos M2 de élite son **solo de segundo año**: un graduado español suele entrar por un M1 o necesita un primer año de máster previo.
+- **Portugal.** Las tasas públicas para estudiantes UE son moderadas. Los salarios de salida son los más bajos del listado (unos 20.000-30.000 EUR), así que Portugal compensa más como etapa formativa que como mercado laboral.
+- **Europa Central.** Los programas en checo, polaco o húngaro suelen ser gratuitos. Los programas en **inglés son de pago**, aunque mucho más baratos que en Reino Unido.
+
+### 5.4 Nuevas "joyas ocultas" que añadir al Top 10 híbrido (sección 2)
+
+- **TSE Data Science for Social Sciences** (Toulouse): ciencia de datos aplicada a las ciencias sociales en una escuela de economía matemática de primer nivel mundial.
+- **CEU Social Data Science** (Viena): ciencia de redes y datos sociales. Es privada, pero con cohortes pequeñas.
+- **Trento QCB**: un matemático entre biólogos tiene una ventaja comparativa clara.
+- **M2i Matemática Industrial** (red gallega y madrileña): conexión directa con la industria y muy poca competencia de matemáticos de otras regiones.
