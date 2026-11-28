@@ -5,10 +5,10 @@
   "paises": [
     {
       "pais": "España",
-      "estado": "pendiente",
-      "inicio": null,
+      "estado": "en_curso",
+      "inicio": "2026-11-28",
       "fin": null,
-      "universidades_censadas": null,
+      "universidades_censadas": 99,
       "universidades_revisadas": 0
     },
     {
