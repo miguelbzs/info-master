@@ -1,0 +1,263 @@
+{
+  "actualizado": "2026-11-28",
+  "alcance": "UE + EEE + Reino Unido + Suiza (32 países)",
+  "nota": "estado: pendiente | en_curso | completado. Lo actualiza la investigación diaria.",
+  "paises": [
+    {
+      "pais": "España",
+      "estado": "pendiente",
+      "inicio": null,
+      "fin": null,
+      "universidades_censadas": null,
+      "universidades_revisadas": 0
+    },
+    {
+      "pais": "Portugal",
+      "estado": "pendiente",
+      "inicio": null,
+      "fin": null,
+      "universidades_censadas": null,
+      "universidades_revisadas": 0
+    },
+    {
+      "pais": "Francia",
+      "estado": "pendiente",
+      "inicio": null,
+      "fin": null,
+      "universidades_censadas": null,
+      "universidades_revisadas": 0
+    },
+    {
+      "pais": "Italia",
+      "estado": "pendiente",
+      "inicio": null,
+      "fin": null,
+      "universidades_censadas": null,
+      "universidades_revisadas": 0
+    },
+    {
+      "pais": "Alemania",
+      "estado": "pendiente",
+      "inicio": null,
+      "fin": null,
+      "universidades_censadas": null,
+      "universidades_revisadas": 0
+    },
+    {
+      "pais": "Países Bajos",
+      "estado": "pendiente",
+      "inicio": null,
+      "fin": null,
+      "universidades_censadas": null,
+      "universidades_revisadas": 0
+    },
+    {
+      "pais": "Bélgica",
+      "estado": "pendiente",
+      "inicio": null,
+      "fin": null,
+      "universidades_censadas": null,
+      "universidades_revisadas": 0
+    },
+    {
+      "pais": "Luxemburgo",
+      "estado": "pendiente",
+      "inicio": null,
+      "fin": null,
+      "universidades_censadas": null,
+      "universidades_revisadas": 0
+    },
+    {
+      "pais": "Suiza",
+      "estado": "pendiente",
+      "inicio": null,
+      "fin": null,
+      "universidades_censadas": null,
+      "universidades_revisadas": 0
+    },
+    {
+      "pais": "Austria",
+      "estado": "pendiente",
+      "inicio": null,
+      "fin": null,
+      "universidades_censadas": null,
+      "universidades_revisadas": 0
+    },
+    {
+      "pais": "Liechtenstein",
+      "estado": "pendiente",
+      "inicio": null,
+      "fin": null,
+      "universidades_censadas": null,
+      "universidades_revisadas": 0
+    },
+    {
+      "pais": "Irlanda",
+      "estado": "pendiente",
+      "inicio": null,
+      "fin": null,
+      "universidades_censadas": null,
+      "universidades_revisadas": 0
+    },
+    {
+      "pais": "Reino Unido",
+      "estado": "pendiente",
+      "inicio": null,
+      "fin": null,
+      "universidades_censadas": null,
+      "universidades_revisadas": 0
+    },
+    {
+      "pais": "Dinamarca",
+      "estado": "pendiente",
+      "inicio": null,
+      "fin": null,
+      "universidades_censadas": null,
+      "universidades_revisadas": 0
+    },
+    {
+      "pais": "Suecia",
+      "estado": "pendiente",
+      "inicio": null,
+      "fin": null,
+      "universidades_censadas": null,
+      "universidades_revisadas": 0
+    },
+    {
+      "pais": "Noruega",
+      "estado": "pendiente",
+      "inicio": null,
+      "fin": null,
+      "universidades_censadas": null,
+      "universidades_revisadas": 0
+    },
+    {
+      "pais": "Finlandia",
+      "estado": "pendiente",
+      "inicio": null,
+      "fin": null,
+      "universidades_censadas": null,
+      "universidades_revisadas": 0
+    },
+    {
+      "pais": "Islandia",
+      "estado": "pendiente",
+      "inicio": null,
+      "fin": null,
+      "universidades_censadas": null,
+      "universidades_revisadas": 0
+    },
+    {
+      "pais": "Polonia",
+      "estado": "pendiente",
+      "inicio": null,
+      "fin": null,
+      "universidades_censadas": null,
+      "universidades_revisadas": 0
+    },
+    {
+      "pais": "Chequia",
+      "estado": "pendiente",
+      "inicio": null,
+      "fin": null,
+      "universidades_censadas": null,
+      "universidades_revisadas": 0
+    },
+    {
+      "pais": "Eslovaquia",
+      "estado": "pendiente",
+      "inicio": null,
+      "fin": null,
+      "universidades_censadas": null,
+      "universidades_revisadas": 0
+    },
+    {
+      "pais": "Hungría",
+      "estado": "pendiente",
+      "inicio": null,
+      "fin": null,
+      "universidades_censadas": null,
+      "universidades_revisadas": 0
+    },
+    {
+      "pais": "Eslovenia",
+      "estado": "pendiente",
+      "inicio": null,
+      "fin": null,
+      "universidades_censadas": null,
+      "universidades_revisadas": 0
+    },
+    {
+      "pais": "Croacia",
+      "estado": "pendiente",
+      "inicio": null,
+      "fin": null,
+      "universidades_censadas": null,
+      "universidades_revisadas": 0
+    },
+    {
+      "pais": "Rumanía",
+      "estado": "pendiente",
+      "inicio": null,
+      "fin": null,
+      "universidades_censadas": null,
+      "universidades_revisadas": 0
+    },
+    {
+      "pais": "Bulgaria",
+      "estado": "pendiente",
+      "inicio": null,
+      "fin": null,
+      "universidades_censadas": null,
+      "universidades_revisadas": 0
+    },
+    {
+      "pais": "Grecia",
+      "estado": "pendiente",
+      "inicio": null,
+      "fin": null,
+      "universidades_censadas": null,
+      "universidades_revisadas": 0
+    },
+    {
+      "pais": "Chipre",
+      "estado": "pendiente",
+      "inicio": null,
+      "fin": null,
+      "universidades_censadas": null,
+      "universidades_revisadas": 0
+    },
+    {
+      "pais": "Malta",
+      "estado": "pendiente",
+      "inicio": null,
+      "fin": null,
+      "universidades_censadas": null,
+      "universidades_revisadas": 0
+    },
+    {
+      "pais": "Estonia",
+      "estado": "pendiente",
+      "inicio": null,
+      "fin": null,
+      "universidades_censadas": null,
+      "universidades_revisadas": 0
+    },
+    {
+      "pais": "Letonia",
+      "estado": "pendiente",
+      "inicio": null,
+      "fin": null,
+      "universidades_censadas": null,
+      "universidades_revisadas": 0
+    },
+    {
+      "pais": "Lituania",
+      "estado": "pendiente",
+      "inicio": null,
+      "fin": null,
+      "universidades_censadas": null,
+      "universidades_revisadas": 0
+    }
+  ]
+}
