@@ -58,7 +58,7 @@ COSTE_VIDA = {
     "Vigo": 750, "Leioa": 950, "Zaragoza": 800, "Sevilla": 800, "Granada": 750, "Pamplona": 850,
     "Londres": 1900, "Oxford": 1700, "Cambridge": 1700, "Edimburgo": 1350, "Dublín": 1600,
     "Zúrich": 2200, "Lausana": 2000, "Múnich": 1450, "Aquisgrán": 1000, "Viena": 1200, "Bonn": 1050,
-    "Heidelberg": 1050, "Berlín": 1150, "Gotinga": 950, "Delft": 1300, "Lovaina": 1100,
+    "Heidelberg": 1050, "Göttingen": 950, "Diepenbeek": 1000, "Orsay": 1400, "Palaiseau": 1400, "Berlín": 1150, "Gotinga": 950, "Delft": 1300, "Lovaina": 1100,
     "Ámsterdam": 1500, "Tilburg": 1100, "Leiden": 1300, "Utrecht": 1350, "Hasselt": 1000,
     "Copenhague": 1450, "Estocolmo": 1250, "Gotemburgo": 1150, "Uppsala": 1100, "Espoo": 1150,
     "Trondheim": 1300, "Oslo": 1450, "París": 1400, "Grenoble": 950, "Toulouse": 900, "Niza": 1100,
