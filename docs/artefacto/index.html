@@ -291,7 +291,7 @@ code{overflow-wrap:anywhere;background:var(--bg2);padding:1px 5px;border-radius:
         <li>Abre el <a href="https://raw.githubusercontent.com/miguelbzs/info-master/main/data/BASE_DATOS_MASTERS_EUROPA.csv">CSV en bruto de la rama main</a>, guárdalo o copia todo su texto, y suéltalo o pégalo aquí. También sirven los CSV regionales de <code>data/</code> (<code>espana.csv</code>, <code>dach.csv</code>…), que se fusionan sin duplicados, y los CSV con el esquema antiguo de 17 columnas (anterior al 28-11-2026). También puedes consultar la <a href="https://github.com/miguelbzs/info-master/blob/main/data/shortlist.csv">shortlist 2027-28</a> y el <a href="https://github.com/miguelbzs/info-master/blob/main/docs/INFORME_ESTRATEGICO.md">informe con el calendario de plazos</a>.</li>
         <li>O pídele a Claude «actualiza el artefacto de másteres con el repo». Volverá a leer el repositorio y publicará una versión nueva con la instantánea actualizada.</li>
       </ol>
-      <p class="hint">Los datos importados se guardan en este navegador. Tus favoritos se conservan porque se identifican por universidad y máster.</p>
+      <p class="hint">Los datos importados se guardan en este navegador. Tus favoritos se identifican por universidad y máster. <b id="favAcc">Favoritos guardados solo en este navegador</b>: si abres la página con tu cuenta de Claude, se sincronizan entre dispositivos y nadie más puede verlos.</p>
     </div>
     <div class="panel">
       <h3>Importar CSV</h3>
@@ -678,7 +678,31 @@ function dlTxt(p){const d=p.dl;if(d.kind==='date')return(d.est?'≈ ':'')+fmtD(d
 function priceTxt(p){const x=price(p);if(!x)return'No publicado';const t=x.lo!==x.hi?fmtE(x.lo)+'–'+fmtE(x.hi):fmtE(x.eur);return(x.est?'≈ ':'')+t}
 function salTxt(p){return p.sal?'≈ '+fmtE(p.sal.lo)+'–'+fmtE(p.sal.hi):'—'}
 function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',2200)}
-function toggleFav(k){S.favs.has(k)?S.favs.delete(k):S.favs.add(k);store.set('favs',[...S.favs]);render()}
+function toggleFav(k){S.favs.has(k)?S.favs.delete(k):S.favs.add(k);saveFavs();render()}
+/* ---------- favoritos en la cuenta ---------- */
+const ACC={ref:null,state:'local',timer:null,busy:false,again:false};
+function favStatus(){const t={local:'Favoritos guardados solo en este navegador',syncing:'Conectando con tu cuenta…',account:'Favoritos guardados en tu cuenta de Claude',error:'No se pudo guardar en tu cuenta; se guardan en este navegador'}[ACC.state];
+  const el=document.getElementById('favAcc');if(el)el.textContent=t}
+function saveFavs(){store.set('favs',[...S.favs]);if(!ACC.ref)return;clearTimeout(ACC.timer);ACC.pending=true;ACC.timer=setTimeout(pushFavs,400)}
+async function pushFavs(){ACC.pending=false;if(ACC.busy){ACC.again=true;return}ACC.busy=true;
+  try{await ACC.ref.set({favs:[...S.favs].sort(),updated:Date.now()});ACC.state='account'}catch(e){ACC.state='error'}
+  ACC.busy=false;favStatus();if(ACC.again){ACC.again=false;pushFavs()}}
+async function initAccount(){
+  if(!window.claude||typeof window.claude.use!=='function'){favStatus();return}
+  ACC.state='syncing';favStatus();
+  try{const [db,user]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);
+    const uid=user?await user.id():null;if(!db||!uid){ACC.state='local';favStatus();return}
+    const ref=db.doc('data/users/'+uid+'/prefs');
+    const snap=await Promise.race([ref.get(),new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),10000))]);
+    const remote=snap.exists&&Array.isArray(snap.data().favs)?snap.data().favs.filter(k=>typeof k==='string'):[];
+    const merged=new Set([...remote,...S.favs]);ACC.ref=ref;S.favs=merged;store.set('favs',[...merged]);
+    if(!snap.exists||merged.size!==remote.length)await pushFavs();else{ACC.state='account';favStatus()}
+    render();
+    ref.onSnapshot(s=>{if(!s.exists||s.metadata?.hasPendingWrites||ACC.busy||ACC.pending)return;const f=s.data().favs;if(!Array.isArray(f))return;
+      const nf=new Set(f.filter(k=>typeof k==='string'));if(nf.size===S.favs.size&&[...nf].every(k=>S.favs.has(k)))return;S.favs=nf;store.set('favs',[...nf]);render()},()=>{});
+  }catch(e){ACC.state='error';ACC.ref=null;favStatus()}
+}
+
 function toggleCmp(k){const i=S.cmp.indexOf(k);if(i>=0)S.cmp.splice(i,1);else{if(S.cmp.length>=4){toast('Máximo 4 programas en la comparación');return}S.cmp.push(k)}store.set('cmp',S.cmp);render()}
 
 /* ---------- Explorar ---------- */
@@ -939,7 +963,7 @@ function renderTop(){
   S.mTop=L.slice(0,5).map(o=>o.p.key);
 }
 $('#mTop').addEventListener('click',e=>{if(e.target.closest('[data-fav]'))return;const li=e.target.closest('[data-sel]');if(li){S.m.sel=li.dataset.sel;renderMapa()}});
-$('#mFavTop').onclick=()=>{let n=0;(S.mTop||[]).forEach(k=>{if(!S.favs.has(k)){S.favs.add(k);n++}});store.set('favs',[...S.favs]);toast(n?`${n} añadidos a favoritos`:'Ya estaban en favoritos');render()};
+$('#mFavTop').onclick=()=>{let n=0;(S.mTop||[]).forEach(k=>{if(!S.favs.has(k)){S.favs.add(k);n++}});saveFavs();toast(n?`${n} añadidos a favoritos`:'Ya estaban en favoritos');render()};
 function renderMapa(){
   const sx=$('#m_x'),sy=$('#m_y');if(!sx.options.length){const o=AX.map(a=>`<option value="${a.id}">${a.n}</option>`).join('');sx.innerHTML=o;sy.innerHTML=o}
   sx.value=S.m.x;sy.value=S.m.y;$('#m_c').value=S.m.c;$('#m_quick').checked=S.m.quick;
@@ -1010,7 +1034,7 @@ function render(){
 loadData();if(!S.scope)S.scope=S.favs.size?'fav':'comp';fillSelects();recompute();
 ramaChips($('#f_ramas'),S.f.ramas,renderExplorar);ramaChips($('#e_ramas'),S.eRamas,render);
 if(matchMedia('(max-width:1039px)').matches)$('#profBox').open=false;
-route();
+route();initAccount();
 }
 </script>
 </body>

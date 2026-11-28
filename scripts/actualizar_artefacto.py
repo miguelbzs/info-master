@@ -117,3 +117,45 @@ rep("'<p class=\"hint\">El repositorio marca como «No publicado / Verificar en 
     "'<p class=\"hint\">El repositorio marca como «No publicado» todo lo que no pudo confirmar. Esta página respeta esa marca: lo estimado aparece con ≈. Desde el 28-11-2026 la base usa el esquema v2 (36 columnas): la matrícula anual se calcula como precio total ÷ años (ECTS/60); salario y coste de vida son estimaciones orientativas.</p>'")
 open(dst, "w", encoding="utf-8").write(h)
 print("OK", dst, len(h))
+
+# 7. Favoritos en la cuenta (capabilities db + user): documento privado data/users/<id>/prefs
+h = open(dst, encoding="utf-8").read()
+def rep2(old, new, count=1):
+    global h
+    n = h.count(old)
+    if n != count:
+        raise SystemExit(f"[favs] Esperaba {count} y hay {n}: {old[:80]!r}")
+    h = h.replace(old, new)
+SYNC = r"""
+/* ---------- favoritos en la cuenta ---------- */
+const ACC={ref:null,state:'local',timer:null,busy:false,again:false};
+function favStatus(){const t={local:'Favoritos guardados solo en este navegador',syncing:'Conectando con tu cuenta…',account:'Favoritos guardados en tu cuenta de Claude',error:'No se pudo guardar en tu cuenta; se guardan en este navegador'}[ACC.state];
+  const el=document.getElementById('favAcc');if(el)el.textContent=t}
+function saveFavs(){store.set('favs',[...S.favs]);if(!ACC.ref)return;clearTimeout(ACC.timer);ACC.pending=true;ACC.timer=setTimeout(pushFavs,400)}
+async function pushFavs(){ACC.pending=false;if(ACC.busy){ACC.again=true;return}ACC.busy=true;
+  try{await ACC.ref.set({favs:[...S.favs].sort(),updated:Date.now()});ACC.state='account'}catch(e){ACC.state='error'}
+  ACC.busy=false;favStatus();if(ACC.again){ACC.again=false;pushFavs()}}
+async function initAccount(){
+  if(!window.claude||typeof window.claude.use!=='function'){favStatus();return}
+  ACC.state='syncing';favStatus();
+  try{const [db,user]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);
+    const uid=user?await user.id():null;if(!db||!uid){ACC.state='local';favStatus();return}
+    const ref=db.doc('data/users/'+uid+'/prefs');
+    const snap=await Promise.race([ref.get(),new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),10000))]);
+    const remote=snap.exists&&Array.isArray(snap.data().favs)?snap.data().favs.filter(k=>typeof k==='string'):[];
+    const merged=new Set([...remote,...S.favs]);ACC.ref=ref;S.favs=merged;store.set('favs',[...merged]);
+    if(!snap.exists||merged.size!==remote.length)await pushFavs();else{ACC.state='account';favStatus()}
+    render();
+    ref.onSnapshot(s=>{if(!s.exists||s.metadata?.hasPendingWrites||ACC.busy||ACC.pending)return;const f=s.data().favs;if(!Array.isArray(f))return;
+      const nf=new Set(f.filter(k=>typeof k==='string'));if(nf.size===S.favs.size&&[...nf].every(k=>S.favs.has(k)))return;S.favs=nf;store.set('favs',[...nf]);render()},()=>{});
+  }catch(e){ACC.state='error';ACC.ref=null;favStatus()}
+}
+"""
+rep2("function toggleFav(k){S.favs.has(k)?S.favs.delete(k):S.favs.add(k);store.set('favs',[...S.favs]);render()}",
+     "function toggleFav(k){S.favs.has(k)?S.favs.delete(k):S.favs.add(k);saveFavs();render()}" + SYNC)
+rep2("store.set('favs',[...S.favs]);toast(n?", "saveFavs();toast(n?")
+rep2('<p class="hint">Los datos importados se guardan en este navegador. Tus favoritos se conservan porque se identifican por universidad y máster.</p>',
+     '<p class="hint">Los datos importados se guardan en este navegador. Tus favoritos se identifican por universidad y máster. <b id="favAcc">Favoritos guardados solo en este navegador</b>: si abres la página con tu cuenta de Claude, se sincronizan entre dispositivos y nadie más puede verlos.</p>')
+rep2("route();\n}\n</script>", "route();initAccount();\n}\n</script>")
+open(dst, "w", encoding="utf-8").write(h)
+print("OK favoritos en cuenta")
