@@ -27,7 +27,7 @@ def norm(s):
     s = re.sub(r"\b(master|masters|máster|degree|universitario|universitari|in|en|de|del|la|el|y|and|of|the|s|erasmus|mundus|mu)\b", " ", s)
     return " ".join(re.sub(r"[^a-z0-9 ]", " ", s).split())
 
-STOP = {"universidad","universitat","universidade","university","universite","universita","degli","studi","coord","coordinadora","consorcio","otras","internacional","politecnica","politecnico"}
+STOP = {"universidad","universitat","universidade","university","universite","universita","degli","studi","coord","coordinadora","consorcio","otras","internacional","politecnica","politecnico","universitet","universitetet","hogskolan","hogskola","tekniska","institute","technology","royal","school","college","stiftelsen"}
 def toks(u):
     a = set(re.findall(r"\b[A-Z][A-Za-z0-9/]{1,9}\b", u)) - {"UE"}
     a = {x for x in a if x.isupper() or "/" in x}
@@ -75,7 +75,7 @@ def main():
             tu = toks(fila["Universidad"])
             if k in claves or (n in nombres and any((es_em(fila) and es_em(x)) or (tu & toks(x["Universidad"])) for x in nombres[n])):
                 log["duplicados"].append(f"{k} ≈ {[x['Universidad']+' | '+x['Nombre_Master'] for x in nombres.get(n, [])][:2]}"); continue
-            b = "erasmus_mundus.csv" if es_em(fila) else BLOQUE_PAIS.get(fila["Pais"], "resto_europa.csv")
+            b = "erasmus_mundus.csv" if es_em(fila) else BLOQUE_PAIS.get(re.sub(r"^Multipaís \((\w+).*", r"\1", fila["Pais"]), "resto_europa.csv")
             bloques[b][1].append(fila); claves[k] = (b, fila); nombres.setdefault(n, []).append(fila)
             log["nuevos"].append(f"[{b}] {fila['Universidad']} | {fila['Nombre_Master']}")
         for u in d.get("actualizaciones", []):

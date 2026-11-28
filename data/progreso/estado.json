@@ -117,11 +117,11 @@
     },
     {
       "pais": "Suecia",
-      "estado": "pendiente",
-      "inicio": null,
+      "estado": "en_curso",
+      "inicio": "2026-11-28",
       "fin": null,
-      "universidades_censadas": null,
-      "universidades_revisadas": 0
+      "universidades_censadas": 50,
+      "universidades_revisadas": 22
     },
     {
       "pais": "Noruega",
