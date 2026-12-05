@@ -1,0 +1,36 @@
+{
+ "nuevos": [
+  "[espana.csv] Universidad Pablo de Olavide (UPO) | Máster Universitario en Finanzas y Banca",
+  "[espana.csv] Universidad Pablo de Olavide (UPO) | Máster Universitario en Ingeniería Informática (Especialidad en Inteligencia Artificial)",
+  "[espana.csv] Universidad Pablo de Olavide (UPO) | Máster de Formación Permanente en Big Data & Business Analytics",
+  "[espana.csv] Universidad del País Vasco/Euskal Herriko Unibertsitatea (UPV/EHU) | Máster Universitario en Ingeniería Computacional y Sistemas Inteligentes",
+  "[espana.csv] Universidad del País Vasco/Euskal Herriko Unibertsitatea (UPV/EHU) | Máster Universitario en Ingeniería de Control, Automatización y Robótica",
+  "[espana.csv] Universidad del País Vasco/Euskal Herriko Unibertsitatea (UPV/EHU) | Máster Universitario en Inteligencia Artificial Aplicada a la Industria e Ingeniería Asistida por Ordenador",
+  "[espana.csv] Universidad del País Vasco/Euskal Herriko Unibertsitatea (UPV/EHU) | Máster Universitario en Ciencia y Tecnología Cuánticas",
+  "[espana.csv] Universidad del País Vasco/Euskal Herriko Unibertsitatea (UPV/EHU) | Máster Universitario en Ciencias Actuariales y Financieras",
+  "[espana.csv] Universidad del País Vasco/Euskal Herriko Unibertsitatea (UPV/EHU) | Máster Universitario en Economía: Aplicaciones Empíricas y Políticas / Master in Economics: Empirical Applications and Policies",
+  "[espana.csv] Universidad del País Vasco/Euskal Herriko Unibertsitatea (UPV/EHU) | Máster Universitario en Análisis y Procesamiento del Lenguaje / Language Analysis and Processing (LAP)",
+  "[espana.csv] Universidad del País Vasco/Euskal Herriko Unibertsitatea (UPV/EHU) | Máster Universitario en Ciencia y Tecnología Espacial"
+ ],
+ "actualizados": [
+  "Máster Universitario en Banca y Finanzas Cuantitativas (QFB): Cartas_Recomendacion"
+ ],
+ "duplicados": [],
+ "errores": [],
+ "descartados": [
+  "Universidad Pablo de Olavide (UPO): Máster Universitario en Actividad Física para la Salud (UNIA-UPO) — Ciencias de la salud/deporte, sin base matemática (candidato RUCT)",
+  "Universidad Pablo de Olavide (UPO): Máster Universitario en Metodología Aplicada a las Políticas Públicas. Fundamentos, Investigación y Práctica — Ciencias sociales con componente cuantitativo limitado (diseño de investigación, indicadores, SIG); no es un máster con fuerte base matemática",
+  "Universidad Pablo de Olavide (UPO): Máster Universitario en Historia y Humanidades Digitales — Humanidades, sin base matemática",
+  "Universidad Pablo de Olavide (UPO): Máster de Formación Permanente en Análisis Bioinformático Avanzado — Título propio; exige haber superado previamente el Diploma de Especialización en Análisis Bioinformático de la UPO (30 ECTS) y titulación en Ciencias Experimentales o Computación; prioridad a oficiales",
+  "Universidad Pablo de Olavide (UPO): Másteres de Formación Permanente en modelización/simulación y planificación del transporte y movilidad — Títulos propios de ingeniería del transporte; componente matemático (optimización, modelos de 4 etapas) parcial, no claramente de matemáticas/estadística",
+  "Universidad Pablo de Olavide (UPO): Máster Universitario en Profesorado de ESO y Bachillerato, FP y Enseñanza de Idiomas — Profesorado de secundaria (excluido)",
+  "Universidad Pablo de Olavide (UPO): Máster Universitario en Dirección de Empresas — Gestión sin base cuantitativa",
+  "Universidad del País Vasco/Euskal Herriko Unibertsitatea (UPV/EHU): Máster Universitario en Química Teórica y Modelización Computacional (interuniversitario, RUCT 4314273) — Química computacional con acceso orientado a Química/Física; coordina la UAM; descartado también por las demás universidades del consorcio",
+  "Universidad del País Vasco/Euskal Herriko Unibertsitatea (UPV/EHU): Máster Universitario en Finanzas y Dirección Financiera (RUCT 4311638) — Dirección financiera de empresa, gestión sin base cuantitativa fuerte",
+  "Universidad del País Vasco/Euskal Herriko Unibertsitatea (UPV/EHU): Máster Universitario en Tecnología, Aprendizaje y Educación (RUCT 4312404) — Educación/tecnología educativa, fuera de ámbito",
+  "Universidad del País Vasco/Euskal Herriko Unibertsitatea (UPV/EHU): Máster Universitario en Ciencias de la Actividad Física y del Deporte (RUCT 4312401) — Ciencias del deporte, fuera de ámbito",
+  "Universidad del País Vasco/Euskal Herriko Unibertsitatea (UPV/EHU): Especialización Universitaria en Inteligencia Artificial Aplicada y sus Fundamentos Matemáticos (título propio) — Título propio de 30 ECTS (no es máster); inglés, 2.000 € orientativo, marzo-septiembre 2027",
+  "Universidad del País Vasco/Euskal Herriko Unibertsitatea (UPV/EHU): Diploma de Extensión Universitaria en Análisis y Gestión Avanzada de Datos — Diploma propio, no máster",
+  "Universidad del País Vasco/Euskal Herriko Unibertsitatea (UPV/EHU): Máster Universitario en Análisis y Procesamiento del Lenguaje (plan antiguo) — Se recoge solo el plan nuevo 2026/27 (una fila)"
+ ]
+}
