@@ -1,0 +1,52 @@
+{
+ "nuevos": [
+  "[espana.csv] Universidad de Las Palmas de Gran Canaria (ULPGC) | Máster Universitario en Sistemas Inteligentes y Aplicaciones Numéricas en Ingeniería",
+  "[espana.csv] Universidad de León (ULE) | Máster Universitario en Ciencias Actuariales y Financieras por la Universidad de León y la Universidad de Oviedo",
+  "[espana.csv] Universidad de León (ULE) | Máster Universitario en Investigación en Ciberseguridad",
+  "[espana.csv] Universidad de León (ULE) | Máster Universitario en Robótica e Inteligencia Artificial",
+  "[espana.csv] Universidad de Málaga (UMA) | Máster Universitario en Ciencias Actuariales y Financieras",
+  "[espana.csv] Universidad de Málaga (UMA) | Máster Universitario en Análisis Económico y Empresarial",
+  "[espana.csv] Universidad de Málaga (UMA) | Máster Universitario en Ingeniería del Software e Inteligencia Artificial",
+  "[espana.csv] Universidad de Málaga (UMA) | Máster de Formación Permanente en Big Data, Inteligencia Artificial e Ingeniería de Datos (título propio)",
+  "[espana.csv] Universidad Miguel Hernández de Elche (UMH) | Máster Universitario en Estadística Computacional y Ciencia de Datos para la Toma de Decisiones",
+  "[espana.csv] Universidad Miguel Hernández de Elche (UMH) | Máster Universitario en Robótica"
+ ],
+ "actualizados": [
+  "Máster Universitario en Inteligencia de Negocio y Big Data en Entornos Seguros / Business Intelligence and Big Data in Cyber-Secure Environments: Precio_NonUE_EUR_num"
+ ],
+ "duplicados": [],
+ "errores": [],
+ "descartados": [
+  "Universidad de Las Palmas de Gran Canaria (ULPGC): Máster Universitario en Aprendizaje Integrado de Contenidos en Lengua Extranjera (Inglés) (ULL-ULPGC) — Educación/didáctica de lenguas, sin componente matemática",
+  "Universidad de Las Palmas de Gran Canaria (ULPGC): Máster Universitario en Prevención de Riesgos Laborales — Gestión/seguridad laboral sin base cuantitativa",
+  "Universidad de Las Palmas de Gran Canaria (ULPGC): Máster Universitario en Tecnologías Digitales en la Economía Verde (Green Tech) — Orientado a IoT, sensores y gestión empresarial de la economía verde; componente matemática débil (solo una asignatura de analítica de datos y optativas de IA/big data)",
+  "Universidad de Las Palmas de Gran Canaria (ULPGC): Máster Universitario en Oceanografía (interuniversitario ULPGC-UCA-UVigo) — Ciencia experimental; perfil recomendado con conocimientos de Física, Biología, Química y Geología, titulación preferente Ciencias del Mar",
+  "Universidad de Las Palmas de Gran Canaria (ULPGC): Máster Universitario en Turismo: Digitalización, Innovación e Inteligencia / Marketing y Estrategias Digitales / MBA — Gestión/negocio sin base cuantitativa fuerte",
+  "Universidad de Las Palmas de Gran Canaria (ULPGC): Máster Universitario en Ingeniería de Telecomunicación / Industrial / Caminos — Ingenierías habilitantes sin acceso desde Matemáticas",
+  "Universidad de León (ULE): Máster Universitario en Ciencias Actuariales y Financieras por la Universidad de León (RUCT 4315597) — en proceso de extinción; sustituido por el interuniversitario ULE–Oviedo (incluido)",
+  "Universidad de León (ULE): Máster Universitario en Ingeniería Informática — perfil de ingreso: graduados en Ingeniería de la rama Informática (máster de orientación profesional de Ingeniería Informática); sin acceso declarado desde Matemáticas",
+  "Universidad de León (ULE): Máster Universitario en Ecología Aplicada y Análisis de Datos Ecológicos — acceso para Biología, Ciencias Ambientales, Ciencias del Mar, Ing. de Montes/Forestal; orientación ecológica, componente de datos secundaria",
+  "Universidad de León (ULE): Máster Universitario en Geoinformática para la Gestión de Recursos Naturales — perfil de ingreso de ciencias ambientales/ingenierías forestales y agrarias; no matemático",
+  "Universidad de León (ULE): Máster Universitario en Derecho de la Ciberseguridad y Entorno Digital — máster jurídico, sin base cuantitativa",
+  "Universidad de León (ULE): Máster Universitario Europeo en Derecho, Datos e Inteligencia Artificial (EMILDAI, Erasmus Mundus) — orientación jurídica (derecho de datos e IA), no cuantitativa",
+  "Universidad de León (ULE): Máster Universitario en Gestión de Prevención de Riesgos Laborales — no cuantitativo",
+  "Universidad de León (ULE): Máster Universitario en Riesgos Naturales — ciencias de la tierra/geología, sin componente matemática principal",
+  "Universitat de Lleida (UdL): Máster Universitario en Ingeniería Informática por la Universidad de Lleida (90 ECTS, docencia en inglés, especialidad Big Data Analytics) — Máster habilitante de Ingeniero en Informática (BOE 4-ago-2009); acceso automático solo para graduados en Ingeniería Informática; desde cualquier otro grado (Matemáticas) con complementos de formación de grado (Sistemas Operativos, Redes, Bases de Datos, etc.) a determinar. Perfil profesional de ingeniería software sin componente matemática fuerte (criterio coherente con UGR, UHU, UEx, ULL, UJA). Fuente: http://www.masterinformatica.udl.cat/es/futurs-estudiants/acces-admissio/ ; http://www.masterinformatica.udl.cat/es/pla-formatiu/pla-estudis-guies-docents/",
+  "Universitat de Lleida (UdL): Máster Universitario en Dirección de Finanzas por la Universidad de Lleida (impartido en EAE Business School Barcelona, centro adscrito privado) — Dirección financiera/gestión (perfil tipo MBA), sin base cuantitativa matemática fuerte. Fuente: https://www.eaebarcelona.com/es/masters-universitario-en-direccion-de-finanzas",
+  "Universitat de Lleida (UdL): Resto del catálogo de másteres UdL (Enginyeria Industrial, Agronòmica, Forests, Gestió de Sòls i Aigües, Tecnologia Educativa, Màrqueting de Mitjans Socials, etc.) — Fuera de ámbito (ingenierías habilitantes/agroforestales, derecho, educación, salud, letras) y/o docencia mayoritariamente en catalán; catálogo revisado en https://www.udl.cat/ca/estudis/poficials/",
+  "Universidad de Málaga (UMA): Máster Universitario en Ciberseguridad — Ciberseguridad aplicada (pentesting, malware, DevSecOps, IT/OT) sin base matemática ni criptografía como eje; acceso desde Matemáticas solo por la vía 3 ('grado con competencias en TI', preferencia media) con complementos de Informática",
+  "Universidad de Málaga (UMA): Máster Universitario en Finanzas, Banca y Seguros — Orientación profesional bancaria/aseguradora (contabilidad, fiscalidad, derecho, marketing financiero) con poca carga cuantitativa; Matemáticas solo con preferencia BAJA ('resto de titulados superiores')",
+  "Universidad de Málaga (UMA): Máster Universitario en Ingeniería Informática — Máster habilitante de ingeniería; acceso orientado a graduados en Ingeniería Informática",
+  "Universidad de Málaga (UMA): Máster Universitario en Ingeniería Mecatrónica — Acceso solo desde ingenierías industriales/electrónicas/informáticas (Matemáticas no figura entre las titulaciones de acceso)",
+  "Universidad de Málaga (UMA): Máster Universitario en Sistemas Inteligentes en Energía y Transporte — Ingeniería sectorial de energía y transporte; admite títulos de Ciencias pero sin componente matemática destacada (dudoso, no incluido)",
+  "Universidad de Málaga (UMA): Máster Universitario en Aprendizaje de Idiomas Mediante Tecnologías Inteligentes (UMA-UNIA) — Lingüística aplicada/enseñanza de idiomas, sin base matemática",
+  "Universidad de Málaga (UMA): Máster Universitario en Investigación en Actividad Física y Deporte — Ciencias del deporte, fuera del ámbito",
+  "Universidad de Málaga (UMA): Máster Universitario en Prevención de Riesgos Laborales — Profesional/habilitante sin base matemática",
+  "Universidad Miguel Hernández de Elche (UMH): Máster Universitario en Contabilidad y Finanzas Avanzadas — Contabilidad/finanzas corporativas sin base cuantitativa; perfil Ciencias Sociales y exige acreditar el 70 % de los contenidos contables y financieros del Grado en ADE",
+  "Universidad Miguel Hernández de Elche (UMH): Máster Universitario en Historia de la Ciencia y Comunicación Científica (UA, UMH, UV) — Humanidades/comunicación científica sin componente matemática; coordinado por UA",
+  "Universidad Miguel Hernández de Elche (UMH): Máster Universitario en Prevención de Riesgos Laborales — Fuera de ámbito (prevención laboral, habilitante, sin base matemática)",
+  "Universidad Miguel Hernández de Elche (UMH): Máster Universitario en Ingeniería de Telecomunicación / Ingeniería Industrial — Másteres habilitantes de ingeniería sin acceso directo desde Matemáticas",
+  "Universidad Miguel Hernández de Elche (UMH): Máster Universitario en Automatización y Telecontrol para la Gestión de Recursos Hídricos y Energéticos — Ingeniería aplicada (agua/energía) orientada a ingenieros; componente matemática débil",
+  "Universidad Miguel Hernández de Elche (UMH): Máster Universitario en Nanociencia y Nanotecnología Molecular (interuniversitario) — Química/física experimental"
+ ]
+}
