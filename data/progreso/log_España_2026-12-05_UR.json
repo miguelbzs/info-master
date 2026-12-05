@@ -1,0 +1,50 @@
+{
+ "nuevos": [
+  "[espana.csv] Universitat de les Illes Balears (UIB) | Máster Universitario en Física Avanzada y Matemática Aplicada",
+  "[espana.csv] Universitat de les Illes Balears (UIB) | Máster Universitario en Física de Sistemas Complejos",
+  "[espana.csv] Universitat de les Illes Balears (UIB) | Máster Universitario en Sistemas Inteligentes",
+  "[espana.csv] Universidad de Jaén (UJA) | Máster Universitario en Ingeniería Geodésica y Geofísica Aplicada",
+  "[espana.csv] Universitat Jaume I (UJI) | Máster Universitario en Sistemas Inteligentes / Intelligent Systems",
+  "[espana.csv] Universitat Jaume I (UJI) | Máster Universitario en Economía / Master in Economics (UJI-UV)",
+  "[erasmus_mundus.csv] Universitat Jaume I (UJI) | Máster Universitario Erasmus Mundus en Tecnología Geoespacial / Master of Science in Geospatial Technologies",
+  "[erasmus_mundus.csv] Universitat Jaume I (UJI) | Máster Universitario Erasmus Mundus en Robótica Inteligente Marina y Marítima / Erasmus Mundus Master in Marine and Maritime Intelligent Robotics (MIR)",
+  "[espana.csv] Universidad de La Laguna (ULL) | Máster Universitario en Ciberseguridad e Inteligencia de Datos",
+  "[espana.csv] Universidad de La Laguna (ULL) | Máster Universitario en Análisis Aplicado para las Ciencias Sociales",
+  "[espana.csv] Universidad de La Laguna (ULL) | Máster Universitario en Astrofísica",
+  "[espana.csv] Universidad de La Laguna (ULL) | Máster Universitario en Tecnologías Cuánticas / Master in Quantum Technologies",
+  "[espana.csv] Universidad de La Rioja (UR) | Máster Universitario en Ciencia de Datos y Aprendizaje Automático"
+ ],
+ "actualizados": [
+  "Máster Universitario en Modelización e Investigación Matemática, Estadística y Computación: Prerrequisitos_Especificos, Cartas_Recomendacion"
+ ],
+ "duplicados": [],
+ "errores": [],
+ "descartados": [
+  "Universitat de les Illes Balears (UIB): Máster Universitario en Analítica de Datos e Inteligencia de Negocios (MAD2) — idioma: catalán/castellano; asignatura obligatoria Aprendizaje Estadístico I impartida en catalán y castellano (ficha: 'Catalán, Castellano')",
+  "Universitat de les Illes Balears (UIB): Máster Universitario en Física Avanzada y Matemática Aplicada (plan antiguo MFMA) — plan a extinguir sin plazas de nuevo ingreso; sustituido por MFM2 (incluido)",
+  "Universitat de les Illes Balears (UIB): Máster Universitario en Química Teórica y Modelización Computacional (interuniversitario, MQT2) — plan a extinguir en la UIB (sin nuevo ingreso 2026-27); química con acceso orientado a Química",
+  "Universitat de les Illes Balears (UIB): Máster Universitario en Gestión, Organización y Economía de la Empresa / Management, Organization and Business Economics (MOB2) — gestión/economía de la empresa; interuniversitario coordinado por la UAB (admisión y matrícula en la UAB)",
+  "Universitat de les Illes Balears (UIB): Máster Universitario en Economía del Turismo: Monitorización y Evaluación (MET2) — economía del turismo con componente cuantitativo limitado (no es máster de base matemática)",
+  "Universitat de les Illes Balears (UIB): Máster Universitario en Investigación en Ciencias de la Actividad Física y el Deporte — fuera de ámbito",
+  "Universitat de les Illes Balears (UIB): Máster Universitario en Prevención de Riesgos Laborales — fuera de ámbito",
+  "Universidad de Jaén (UJA): Máster Universitario en Seguridad Informática — Ficha DUA 619607: solo titulaciones de Informática/Telecomunicación; Grado en Matemáticas no figura y 'no se han definido otras titulaciones' (sin acceso desde Matemáticas)",
+  "Universidad de Jaén (UJA): Máster Universitario en Ingeniería Informática — Máster con ficha profesional (Resolución 8-jun-2009, BOE 4-ago-2009); ficha DUA 616101 sin Matemáticas ni otras titulaciones con acceso",
+  "Universidad de Jaén (UJA): Máster Universitario en Ingeniería Mecatrónica y Robótica — Perfil de ingreso rama industrial; ficha DUA 622607 sin Matemáticas ni otras titulaciones con acceso",
+  "Universidad de Jaén (UJA): Máster Universitario en Ingeniería Geomática y Geoinformación — Acceso natural desde Ing. Geomática/Topografía; ficha DUA 620200 sin Matemáticas ni otras titulaciones; sin base matemática central",
+  "Universidad de Jaén (UJA): Máster Universitario en Didáctica de las Ciencias Experimentales, Matemáticas y Sociales — Didáctica/educación, no máster cuantitativo",
+  "Universidad de Jaén (UJA): Máster Universitario en Enseñanza Bilingüe y Aprendizaje Integrado de Contenidos y Lenguas Extranjeras (UCO-UJA) — Educación/lenguas, fuera de ámbito",
+  "Universidad de Jaén (UJA): Máster Universitario en Investigación y Docencia en Ciencias de la Actividad Física y Salud — Fuera de ámbito",
+  "Universidad de Jaén (UJA): Máster Universitario en Prevención de Riesgos Laborales — Fuera de ámbito (sin base cuantitativa)",
+  "Universitat Jaume I (UJI): Máster Universitario en Matemática Computacional (presencial, RUCT 4311737) — Idioma: docencia en castellano y valenciano (ficha); SIA 2026-27: asignaturas obligatorias en valenciano (Anàlisi Estadística de Sistemes 3 ECTS, Geometria Computacional 3 ECTS, Programari de Modelització de Sistemes Industrials 6 ECTS)",
+  "Universitat Jaume I (UJI): Máster Universitario en Matemática Computacional (a distancia/virtual, mismo título RUCT 4311737) — Idioma: Geometria Computacional (3 ECTS, obligatoria) en valenciano según SIA 2026-27 (el resto en castellano o inglés)",
+  "Universitat Jaume I (UJI): Máster Universitario en Química Teórica y Modelización Computacional (interuniversitario, RUCT 4314273) — Máster de química con acceso orientado a Química/Física; fuera de ámbito",
+  "Universitat Jaume I (UJI): Máster Universitario en Gestión Financiera y Contabilidad Avanzada (RUCT 4310153) — Contabilidad/gestión financiera sin base cuantitativa fuerte",
+  "Universitat Jaume I (UJI): Máster Universitario en Prevención de Riesgos Laborales (RUCT 4310157) — Fuera de ámbito",
+  "Universidad de La Laguna (ULL): Máster Universitario en Ingeniería Informática — Acceso/baremo solo para titulaciones de Informática (Ingeniero/Licenciado/Graduado/Ingeniero Técnico en Informática); no accesible desde Matemáticas",
+  "Universidad de La Laguna (ULL): Doble Máster en Ingeniería Informática y Ciberseguridad — Incluye el MU en Ingeniería Informática, con acceso restringido a titulados en Informática",
+  "Universidad de La Laguna (ULL): Máster Universitario en Aprendizaje Integrado de Contenidos en Lengua Extranjera (Inglés) (ULL-ULPGC) — Educación/lingüística, sin base matemática",
+  "Universidad de La Laguna (ULL): Máster Universitario en Desarrollo Regional — Economía regional aplicada sin componente matemática fuerte (no verificado en detalle)",
+  "Universidad de La Laguna (ULL): Máster Universitario en Formación del Profesorado de ESO y Bachillerato, FP y Enseñanza de Idiomas — Profesorado de secundaria (excluido por criterio)",
+  "Universidad de La Rioja (UR): Máster Universitario en Procesamiento del Lenguaje y Aplicaciones de la Inteligencia Artificial a la Lingüística (online, RUCT 4318615) — Acceso restringido a perfiles de Lingüística Computacional / Lingüística, Lenguas, Traducción y Filologías (memoria 656M); Matemáticas no figura entre las titulaciones de acceso y el plan tiene escasa base matemática. Fuente: https://www.unirioja.es/estudios/master/memorias_UR/656M_I.pdf"
+ ]
+}
