@@ -6,7 +6,7 @@
 'use strict';
 const OWNER = 'miguelbzs', REPO = 'info-master', BRANCH = 'main';
 const FILES = { base: 'data/BASE_DATOS_MASTERS_EUROPA.csv', short: 'data/shortlist.csv', estado: 'data/progreso/estado.json' };
-const POLL_MS = 60_000;
+const POLL_MS = 60_000, POLL_PUBLIC_MS = 120_000; // sin token: 30 consultas/h, dentro del límite de 60/h de la API
 const PAGE = 60;
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -59,20 +59,23 @@ let F = Object.assign({}, F0, store.get('filters', {}));
 
 /* ---------- GitHub ---------- */
 async function gh(path, { raw = false, etag = null } = {}) {
-  const h = { 'Authorization': 'Bearer ' + getToken(), 'X-GitHub-Api-Version': '2022-11-28', 'Accept': raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json' };
+  const h = { 'X-GitHub-Api-Version': '2022-11-28', 'Accept': raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json' };
+  if (getToken()) h['Authorization'] = 'Bearer ' + getToken();
   if (etag) h['If-None-Match'] = etag;
   const r = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/${path}`, { headers: h, cache: 'no-store' });
   if (r.status === 304) return { notModified: true };
-  if (r.status === 401) throw new Error('El token no es válido o ha caducado.');
+  if (r.status === 401) { if (!sessionToken) store.del('token'); throw new Error('El token no es válido o ha caducado. Se ha borrado: la web seguirá en modo público.'); }
+  if (r.status === 403 && r.headers.get('x-ratelimit-remaining') === '0') throw new Error('Límite de consultas de GitHub alcanzado; se reintentará más tarde. Un token opcional lo evita.');
   if (r.status === 403 || r.status === 404) throw new Error('El token no tiene acceso de lectura a miguelbzs/info-master (revisa «Contents: Read-only» y el repositorio elegido).');
   if (!r.ok) throw new Error('GitHub respondió ' + r.status);
   return { etag: r.headers.get('ETag'), body: raw ? await r.text() : await r.json() };
 }
-const content = p => gh(`contents/${p}?ref=${BRANCH}`, { raw: true }).then(x => x.body);
+// Sin token, los archivos se leen de raw.githubusercontent.com fijando el commit (sin caché ni límite de la API).
+const content = (p, sha) => getToken() ? gh(`contents/${p}?ref=${sha || BRANCH}`, { raw: true }).then(x => x.body)
+  : fetch(`https://raw.githubusercontent.com/${OWNER}/${REPO}/${sha || BRANCH}/${p}`, { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error('No se pudo leer ' + p + ' (' + r.status + ')'); return r.text(); });
 
 let pollTimer = null;
 async function checkRemote(force = false) {
-  if (!getToken()) return;
   setLive('busy', 'Comprobando…');
   try {
     const r = await gh(`commits?sha=${BRANCH}&per_page=12`, { etag: force ? null : S.etag });
@@ -82,10 +85,10 @@ async function checkRemote(force = false) {
     renderCommits(r.body);
     if (force || head.sha !== S.commit) await loadAll(head);
     else setLive('on');
-  } catch (e) { setLive('err', 'Error'); toast(e.message); if (/token/.test(e.message)) showConnect(e.message); }
+  } catch (e) { setLive('err', 'Error'); toast(e.message); if (!S.rows.length) showConnect(e.message); }
 }
 async function loadAll(head) {
-  const [base, short, estado] = await Promise.all([content(FILES.base), content(FILES.short).catch(() => ''), content(FILES.estado).catch(() => 'null')]);
+  const [base, short, estado] = await Promise.all([content(FILES.base, head.sha), content(FILES.short, head.sha).catch(() => ''), content(FILES.estado, head.sha).catch(() => 'null')]);
   const prevKeys = new Set(S.rows.map(keyOf)), had = S.rows.length > 0;
   ingest(base, short, JSON.parse(estado));
   S.commit = head.sha; S.commitDate = new Date(head.commit.committer.date).getTime(); S.loadedAt = Date.now(); S.source = 'github';
@@ -102,13 +105,14 @@ function ingest(base, short, estado) {
   if (S.firstVisit) { S.seen = new Set(S.rows.map(keyOf)); store.set('seen', [...S.seen]); S.firstVisit = false; }
   S.newKeys = new Set(S.rows.map(keyOf).filter(k => !S.seen.has(k)));
 }
-function startPolling() { clearInterval(pollTimer); pollTimer = setInterval(() => { if (!document.hidden) checkRemote(); }, POLL_MS); }
-document.addEventListener('visibilitychange', () => { if (!document.hidden && getToken()) checkRemote(); });
+function startPolling() { clearInterval(pollTimer); pollTimer = setInterval(() => { if (!document.hidden) checkRemote(); }, getToken() ? POLL_MS : POLL_PUBLIC_MS); }
+let lastVis = 0;
+document.addEventListener('visibilitychange', () => { if (!document.hidden && S.source === 'github' && Date.now() - lastVis > 30_000) { lastVis = Date.now(); checkRemote(); } });
 
 function setLive(st, txt) {
   const b = $('#live'); b.className = 'live ' + (st || '');
   if (txt) { $('#liveTxt').textContent = txt; return; }
-  if (S.source === 'github') { $('#liveTxt').textContent = `En vivo · ${S.commit.slice(0, 7)} · ${ago(S.commitDate)}`; b.title = `Último commit ${new Date(S.commitDate).toLocaleString('es-ES')}. Se comprueba cada minuto.`; }
+  if (S.source === 'github') { $('#liveTxt').textContent = `En vivo · ${S.commit.slice(0, 7)} · ${ago(S.commitDate)}`; b.title = `Último commit ${new Date(S.commitDate).toLocaleString('es-ES')}. Se comprueba cada ${getToken() ? 'minuto' : '2 minutos'}; pulsa para comprobar ahora.`; }
   else if (S.source === 'file') $('#liveTxt').textContent = 'CSV local (sin conexión)';
 }
 setInterval(() => { if (S.source === 'github' && $('#live').classList.contains('on')) setLive('on'); }, 30_000);
@@ -414,14 +418,15 @@ function showConnect(msg) {
 }
 $('#setBtn').addEventListener('click', () => {
   if (S.view === 'conectar' && S.rows.length) { go('explorar'); return; }
-  showConnect(getToken() ? 'Ya estás conectado. Pega otro token para cambiarlo, o recarga la página.' : '');
-  if (getToken()) $('#tokMsg').className = 'msg ok';
+  showConnect(getToken() ? 'Usando tu token: se comprueba cada minuto. Pega otro para cambiarlo.' : 'Modo público: no hace falta token. Si quieres, añade uno para comprobar cada minuto en vez de cada 2.');
+  $('#tokMsg').className = 'msg ok';
 });
-$('#live').addEventListener('click', () => { if (getToken()) checkRemote(true); else showConnect(); });
+$('#live').addEventListener('click', () => { if (S.source !== 'file') checkRemote(true); });
+$('#backBtn').addEventListener('click', () => { if (S.rows.length) go('explorar'); else checkRemote(true); });
 $('#tokForm').addEventListener('submit', async e => {
   e.preventDefault();
-  const t = $('#tok').value.trim(); if (!t) return;
-  sessionToken = t; if ($('#tokRemember').checked) store.set('token', t); else store.del('token');
+  const t = $('#tok').value.trim();
+  sessionToken = t; if (t && $('#tokRemember').checked) store.set('token', t); else store.del('token');
   $('#tokMsg').className = 'msg'; $('#tokMsg').textContent = 'Conectando…';
   try { S.etag = null; await checkRemote(true); if (S.rows.length) { $('#tok').value = ''; startPolling(); go('explorar'); } }
   catch (err) { $('#tokMsg').className = 'msg err'; $('#tokMsg').textContent = err.message; }
@@ -442,6 +447,6 @@ let tT; function toast(m) { const t = $('#toast'); t.textContent = m; t.classLis
 
 /* ---------- arranque ---------- */
 const hv = location.hash.slice(1); if (['explorar', 'plazos', 'comparar', 'cobertura', 'novedades'].includes(hv)) S.view = hv;
-if (getToken()) { $$('.view').forEach(s => s.hidden = true); checkRemote(true).then(() => { if (S.rows.length) startPolling(); }); }
-else showConnect();
+$$('.view').forEach(s => s.hidden = true); setLive('busy', 'Cargando…');
+checkRemote(true).then(() => { if (S.rows.length) startPolling(); });
 })();

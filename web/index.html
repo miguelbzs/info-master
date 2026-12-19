@@ -40,24 +40,19 @@
 <!-- ======== CONEXIÓN ======== -->
 <section class="view" id="v_conectar" hidden>
   <div class="connect">
-    <h1>Conecta la web con tu repositorio</h1>
-    <p class="lead">Los datos viven en <code>miguelbzs/info-master</code>, que es privado. Esta página no lleva ningún dato dentro: los lee en tu navegador con un token de <b>solo lectura</b>, y cada vez que la investigación sube un commit la página lo detecta y se actualiza sola.</p>
-    <ol class="steps">
-      <li>Abre <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → Settings → Fine-grained tokens → Generate new token</a>.</li>
-      <li><b>Repository access:</b> «Only select repositories» → <code>info-master</code>.</li>
-      <li><b>Permissions → Repository → Contents:</b> «Read-only» (Metadata se añade sola). Nada más.</li>
-      <li>Ponle la caducidad que quieras, genera el token y pégalo aquí.</li>
-    </ol>
+    <h1>Conexión con el repositorio</h1>
+    <p class="lead">Los datos se leen en directo del repositorio público <a href="https://github.com/miguelbzs/info-master" target="_blank" rel="noopener"><code>miguelbzs/info-master</code></a>. Sin token, la web comprueba cada 2 minutos si la investigación ha subido datos nuevos. Con un token opcional de solo lectura lo comprueba cada minuto.</p>
+    <p class="hint">Token opcional: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">crear token</a> → «Only select repositories» → <code>info-master</code> → Permissions: «Contents» en «Read-only».</p>
     <form id="tokForm" class="tokform">
-      <label for="tok">Token de GitHub</label>
+      <label for="tok">Token de GitHub (opcional)</label>
       <div class="row">
-        <input id="tok" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…" required>
+        <input id="tok" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…">
         <button class="btn pri" type="submit">Conectar</button>
       </div>
       <label class="chk"><input type="checkbox" id="tokRemember" checked> Recordar en este navegador</label>
       <p class="msg" id="tokMsg" role="status"></p>
     </form>
-    <p class="hint">El token solo se guarda en este navegador y solo se envía a <code>api.github.com</code>. Si no quieres usar token, puedes <label class="linklike" for="csvFile">abrir un CSV descargado</label> del repositorio.</p>
+    <p class="hint">El token solo se guarda en este navegador y solo se envía a <code>api.github.com</code>. <button type="button" class="txtbtn" id="backBtn">Volver a la web</button> · <label class="linklike" for="csvFile">Abrir un CSV descargado</label></p>
     <input type="file" id="csvFile" accept=".csv,text/csv" hidden>
   </div>
 </section>
