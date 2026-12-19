@@ -171,7 +171,8 @@ function sorted(list) {
     nombre: (a, b) => a.Nombre_Master.localeCompare(b.Nombre_Master, 'es'),
     uni: (a, b) => a.Universidad.localeCompare(b.Universidad, 'es'),
     pais: (a, b) => a.Pais.localeCompare(b.Pais, 'es') || a.Universidad.localeCompare(b.Universidad, 'es'),
-    reciente: (a, b) => (b.Fecha_Verificacion || '').localeCompare(a.Fecha_Verificacion || '')
+    reciente: (a, b) => (b.Fecha_Verificacion || '').localeCompare(a.Fecha_Verificacion || ''),
+    viab: (a, b) => viab(b).v - viab(a).v
   }[S.sort];
   return [...list].sort((a, b) => by(a, b) || a.Nombre_Master.localeCompare(b.Nombre_Master, 'es'));
 }
@@ -256,6 +257,7 @@ function cardHTML(r) {
       ${r.Duracion_ECTS ? `<span class="tag">${esc(r.Duracion_ECTS)} ECTS</span>` : ''}
       ${dudoso(r) ? '<span class="tag dud" title="Ver motivo en el detalle">Dudoso</span>' : ''}
     </div>
+    <div class="vrow">${viabTag(r)}</div>
     <div class="nums">
       <div class="num"><small>Precio UE</small><b class="${p === '0' ? 'free' : ''}">${eur(p)}</b></div>
       <div class="num"><small>Cierre 27-28</small><b class="${dcls}" title="${d != null && d >= 0 ? `quedan ${d} días` : ''}">${esc(dtxt)}</b></div>
@@ -332,6 +334,7 @@ function openDetail(k) {
       <div class="fact"><small>Inicio</small><b>${esc(r.Fecha_Inicio && !isNP(r.Fecha_Inicio) ? r.Fecha_Inicio : '—')}</b></div>
       <div class="fact"><small>Modalidad</small><b style="font-family:var(--sans)">${esc(r.Modalidad || '—')}</b></div>
     </div>
+    <section class="dsec"><h3>Viabilidad según tu perfil <button class="txtbtn" data-perfil>editar perfil</button></h3>${(() => { const x = viab(r); return `<div class="vbox viab"><span class="vtag ${x.cls}">${x.v}/100 · ${x.cat}</span> <span class="muted">Estimación orientativa${P.set ? '' : ' con valores de ejemplo: rellena tu perfil'}</span><ul>${x.out.map(([sg, t]) => `<li class="${sg > 0 ? 'pos' : sg < 0 ? 'neg' : ''}">${esc(t)}</li>`).join('')}</ul></div>`; })()}</section>
     <section class="dsec"><h3>Admisión</h3>${kv(r, [['Plazos', 'Plazo_Admision_ISO'], ['Requisitos de acceso', 'Requisitos_Acceso'], ['Prerrequisitos', 'Prerrequisitos_Especificos'], ['Nota mínima', 'Nota_Min'], ['GRE / GMAT', 'GRE_GMAT'], ['Cartas', 'Cartas_Recomendacion']])}</section>
     <section class="dsec"><h3>Idioma</h3>${kv(r, [['Docencia', 'Idioma', (v, x) => esc(v) + (x.Idioma_Verificado === 'Sí' ? ' · verificado' : ' · <span class="np">sin verificar</span>')], ['Requisito', 'Requisitos_Idioma']])}</section>
     <section class="dsec"><h3>Coste</h3>${kv(r, [['Detalle del precio', 'Precio_Notas'], ['Becas', 'Becas_Disponibles'], ['Coste de vida', 'Coste_Vida_Mensual_EUR_aprox', v => v ? `${nf.format(+v)} €/mes <span class="est">(estimación orientativa)</span>` : val(v)]])}</section>
@@ -348,6 +351,7 @@ $('#dClose').addEventListener('click', closeDetail); $('#scrim').addEventListene
 $('#dFav').addEventListener('click', () => toggleFav($('#drawer').dataset.key));
 $('#dCmp').addEventListener('click', () => toggleCmp($('#drawer').dataset.key));
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDetail(); });
+document.addEventListener('click', e => { if (e.target.closest('[data-perfil]')) openPerfil(); });
 
 /* ---------- plazos ---------- */
 function renderPlazos() {
@@ -387,6 +391,7 @@ function renderCmp() {
     ['Becas', r => val(r.Becas_Disponibles)],
     ['Ranking QS', r => val(r.Ranking_QS_Materia)],
     ['Doctorado', r => val(r.Acceso_Doctorado)],
+    ['Viabilidad (estimada)', r => viabTag(r)],
     ['Verificado', r => isVerif(r) ? '<span class="vbadge">✓ Verificado</span>' : `No (${verificacion(r).faltan.length} pendientes)`],
     ['Dudoso', r => dudoso(r) ? 'Sí (ver detalle)' : 'No']
   ];
@@ -427,6 +432,126 @@ function updateNewBadge() { const n = S.newKeys.size; $('#newCount').hidden = !n
 $('#newList').addEventListener('click', e => { if (e.target.closest('[data-fav],[data-cmp]')) return; const it = e.target.closest('[data-key]'); if (it) openDetail(it.dataset.key); });
 $('#markSeen').addEventListener('click', () => { S.rows.forEach(r => S.seen.add(keyOf(r))); store.set('seen', [...S.seen]); S.newKeys.clear(); updateNewBadge(); renderNews(); renderList(); });
 
+/* ---------- perfil y viabilidad de admisión ----------
+   Estimación orientativa 0-100 de las opciones de admisión según el perfil (guardado solo en este
+   navegador). No hay datos públicos de tasas de admisión: la competitividad se aproxima por el
+   tipo de centro (muy selectivo / selectivo / estándar). Los requisitos publicados (nota mínima,
+   idioma, GRE, cartas) se aplican como mínimos. */
+const LVN = ['Ninguno', 'A2', 'B1', 'B2', 'C1', 'C2'];
+const PDEF = { nota: 7.5, est: 7.5, prog: 12, en: 3, es: 5, fr: 0, it: 0, de: 0, pt: 0, gre: false, inv: false, pub: false, prac: false, prem: false, erasmus: false, cartas: 2, set: false };
+let P = Object.assign({}, PDEF, store.get('perfil', {}));
+const ELITE = /ETH Z|EPFL|Cambridge|Oxford|Imperial|University College London|London School|Bocconi|Polytechnique|ENS |École normale|Paris-Saclay|Sorbonne|PSL/;
+const SELECT = /Bonn|Heidelberg|Göttingen|Leiden|Utrecht|NTNU|Oslo|Dauphine|Karolinska|Uppsala|Vrije|München|TUM|LMU|RWTH|TU Wien|KU Leuven|TU Delft|KTH|Chalmers|DTU|Københavns|Copenhagen|Amsterdam|Aalto|Edinburgh|Trinity|University College Dublin|Politecnico|Toulouse|Central European|IE Universi|Barcelona School|Zürich|Pompeu Fabra|Carlos III|Lund|Stockholms|Esade|CEMFI|Tilburg|Erasmus Mundus/;
+function tierOf(r) {
+  const q = /#\s*(\d+)/.exec(r.Ranking_QS_Materia || ''), n = q ? +q[1] : null;
+  if (ELITE.test(r.Universidad) || (n && n <= 25)) return { t: 'elite', exp: 8.5, l: 'muy selectivo' };
+  if (SELECT.test(r.Universidad + ' ' + r.Nombre_Master) || (n && n <= 100)) return { t: 'select', exp: 7.5, l: 'selectivo' };
+  return { t: 'std', exp: 6.5, l: 'estándar' };
+}
+function notaMin(r) { // a escala española 0-10, solo si se publica
+  const s = r.Nota_Min || ''; if (NPV(s)) return null;
+  let m;
+  if (/first/i.test(s)) return 8.5;
+  if (/2[.:]1|upper second/i.test(s)) return 7.0;
+  if ((m = /(\d+(?:[.,]\d+)?)\s*\/\s*10\b/.exec(s))) return +m[1].replace(',', '.');
+  if ((m = /(\d[.,]\d)\s*\(escala alemana\)/i.exec(s))) { const g = +m[1].replace(',', '.'); return +(5 + 5 * (4 - g) / 3).toFixed(2); }
+  if ((m = />=?\s*(\d{2,3})\s*\/\s*110/.exec(s))) return +(5 + 5 * (+m[1] - 66) / 44).toFixed(2);
+  if ((m = /(\d{2})\s*%\s*del máximo/.exec(s))) return +m[1] / 10;
+  return null;
+}
+function nivelExigido(s) {
+  let m;
+  if (/C2/.test(s)) return 5; if (/C1|English 7|C1 Advanced/.test(s)) return 4;
+  if ((m = /IELTS[^0-9]{0,20}(\d(?:[.,]\d)?)/i.exec(s))) { const v = +m[1].replace(',', '.'); return v >= 7 ? 4 : v >= 5.5 ? 3 : 2; }
+  if ((m = /TOEFL[^0-9]{0,20}(\d{2,3})/i.exec(s))) { const v = +m[1]; return v >= 100 ? 4 : v >= 72 ? 3 : 2; }
+  if (/B2|English 6|English level 2/i.test(s)) return 3; if (/B1/.test(s)) return 2;
+  return null;
+}
+function viabilidad(r) {
+  const tier = tierOf(r), out = [];
+  let s = 55 + 14 * Math.max(-3, Math.min(3, P.nota - tier.exp)), cap = 100;
+  out.push([null, `Tu media ${P.nota.toLocaleString('es-ES')} frente a la habitual en un centro ${tier.l} (≈${tier.exp.toLocaleString('es-ES')}, estimada)`]);
+  const nm = notaMin(r);
+  if (nm != null) { if (P.nota < nm) { cap = 10; out.push([-1, `No llegas a la nota mínima publicada (${nm.toLocaleString('es-ES')} en escala española aprox.)`]); } else out.push([1, `Cumples la nota mínima publicada (${nm.toLocaleString('es-ES')})`]); }
+  // idioma de docencia y certificado
+  const id = (r.Idioma || '').toLowerCase(), ri = r.Requisitos_Idioma || '';
+  const checks = [];
+  if (/ingl/.test(id) || (/mixto/.test(id) && /ingl|english|ielts|toefl/i.test(ri))) checks.push(['en', 'inglés', nivelExigido(ri) ?? (tier.t === 'elite' ? 4 : 3), nivelExigido(ri) == null]);
+  if (/franc/.test(id)) checks.push(['fr', 'francés', 3, true]);
+  if (/italian/.test(id)) checks.push(['it', 'italiano', /B1/.test(ri) ? 2 : 3, !/B1|B2|C1/.test(ri)]);
+  if (/castellano/.test(id)) checks.push(['es', 'castellano', 3, true]);
+  for (const [k, n, lv, est] of checks) {
+    const g = lv - (P[k] || 0);
+    if (g <= 0) out.push([1, `Idioma: ${n} ${LVN[lv]}${est ? ' (nivel estimado)' : ''}, lo tienes`]);
+    else if (g === 1) { s -= 20; out.push([-1, `Idioma: piden ${n} ${LVN[lv]}${est ? ' (estimado)' : ''} y tienes ${LVN[P[k] || 0]}: certifícalo antes del cierre`]); }
+    else { cap = Math.min(cap, 10); out.push([-1, `Idioma: piden ${n} ${LVN[lv]}${est ? ' (estimado)' : ''} y tienes ${LVN[P[k] || 0]}`]); }
+  }
+  if (/^exigido/i.test(r.GRE_GMAT || '') && !P.gre) { s -= 15; out.push([-1, 'Exige GRE/GMAT y no lo tienes']); }
+  else if (/^recomendado/i.test(r.GRE_GMAT || '') && !P.gre) { s -= 4; out.push([-1, 'Recomiendan GRE/GMAT']); }
+  const nc = (/(\d)\s*(cartas|letters|referen)/i.exec(r.Cartas_Recomendacion || '') || /^(\d)\b/.exec(r.Cartas_Recomendacion || '') || [])[1];
+  if (nc && +nc > P.cartas) { s -= 10; out.push([-1, `Piden ${nc} cartas y tienes ${P.cartas}`]); }
+  if (dudoso(r)) { s -= 15; out.push([-1, 'Acceso desde Matemáticas dudoso (ver Observaciones)']); }
+  const quant = r.Rama === '3' || r.Rama === '4' || /estad|datos|data|machine|actuar|probab|stoch|econometr/i.test(r.Subrama + ' ' + r.Nombre_Master);
+  if (quant && P.est >= 8.5) { s += 5; out.push([1, 'Buena media en Estadística y Probabilidad']); }
+  else if (quant && P.est < 6.5) { s -= 6; out.push([-1, 'Media baja en Estadística y Probabilidad para este perfil']); }
+  if (['2', '5'].includes(r.Rama) || /programm|programaci/i.test(r.Prerrequisitos_Especificos || '')) {
+    if (P.prog >= 18) { s += 3; out.push([1, 'Base sólida de programación']); }
+    else if (P.prog < 6) { s -= 8; out.push([-1, 'Poca programación acreditada para este máster']); }
+  }
+  const w = tier.t === 'elite' ? 1.4 : tier.t === 'select' ? 1.15 : 0.8;
+  const mer = [['inv', 7, 'Experiencia investigadora'], ['pub', 5, 'Publicaciones o pósters'], ['prac', r.Rama === '3' || r.Rama === '2' ? 5 : 3, 'Prácticas relevantes'], ['prem', 4, 'Premios, olimpiadas o matrículas de honor'], ['erasmus', 2, 'Estancia internacional']];
+  for (const [k, v, l] of mer) if (P[k]) { const add = Math.round(v * w); s += add; out.push([1, `${l} (+${add})`]); }
+  s = Math.round(Math.max(3, Math.min(95, Math.min(s, cap))));
+  const cat = s >= 70 ? ['Alta', 'ok'] : s >= 45 ? ['Media', 'mid'] : s >= 20 ? ['Baja', 'low'] : ['Muy baja', 'bad'];
+  return { v: s, cat: cat[0], cls: cat[1], tier, out };
+}
+const VIAB = new WeakMap();
+const viab = r => { let x = VIAB.get(r); if (!x || x.gen !== P._gen) { x = viabilidad(r); x.gen = P._gen; VIAB.set(r, x); } return x; };
+P._gen = 1;
+function renderPerfil() {
+  const lv = id => `<select id="pf_${id}">${LVN.map((l, i) => `<option value="${i}">${l}${i === 5 && id === 'es' ? ' / nativo' : ''}</option>`).join('')}</select>`;
+  $('#pBody').innerHTML = `
+    <p class="hint">Se guarda solo en este navegador: no se sube al repositorio. La viabilidad es una <b>estimación orientativa</b>: no hay datos públicos de tasas de admisión, así que la competitividad se aproxima por el tipo de centro.</p>
+    <div class="pgrid">
+      <label>Nota media del grado (0-10)<input type="number" id="pf_nota" min="5" max="10" step="0.05"></label>
+      <label>Media en Estadística y Probabilidad<input type="number" id="pf_est" min="0" max="10" step="0.05"></label>
+      <label>ECTS de programación<input type="number" id="pf_prog" min="0" max="120" step="1"></label>
+      <label>Cartas de recomendación que puedes conseguir<input type="number" id="pf_cartas" min="0" max="5" step="1"></label>
+      <label>Inglés (certificado)${lv('en')}</label><label>Castellano${lv('es')}</label>
+      <label>Francés${lv('fr')}</label><label>Italiano${lv('it')}</label>
+      <label>Alemán${lv('de')}</label><label>Portugués${lv('pt')}</label>
+    </div>
+    <h3 style="margin:18px 0 8px">Méritos</h3>
+    <div class="toggles">
+      <label class="sw"><input type="checkbox" id="pf_gre"><span></span>Tengo GRE o GMAT</label>
+      <label class="sw"><input type="checkbox" id="pf_inv"><span></span>Experiencia investigadora (beca de colaboración, TFG de investigación, JAE Intro…)</label>
+      <label class="sw"><input type="checkbox" id="pf_pub"><span></span>Publicaciones o pósters</label>
+      <label class="sw"><input type="checkbox" id="pf_prac"><span></span>Prácticas o experiencia relevante</label>
+      <label class="sw"><input type="checkbox" id="pf_prem"><span></span>Premios, olimpiadas o matrículas de honor</label>
+      <label class="sw"><input type="checkbox" id="pf_erasmus"><span></span>Erasmus o estancia internacional</label>
+    </div>
+    <p class="hint" style="margin-top:16px">Cómo se calcula: parte de 55 y suma o resta según la distancia entre tu media y la habitual del centro (≈8,5 muy selectivo, ≈7,5 selectivo, ≈6,5 estándar). Si no llegas a una nota mínima publicada o te faltan dos niveles de idioma, queda por debajo de 10. Resta por GRE exigido, cartas que faltan, acceso dudoso o poca base de estadística o programación; los méritos suman más en centros selectivos. Alta ≥ 70 · Media 45-69 · Baja 20-44 · Muy baja &lt; 20.</p>
+    <p><button class="btn" id="pfReset">Restablecer valores de ejemplo</button></p>`;
+  for (const k of Object.keys(PDEF)) { const el = $('#pf_' + k); if (!el) continue; if (el.type === 'checkbox') el.checked = !!P[k]; else el.value = P[k]; }
+}
+function savePerfil() {
+  for (const k of Object.keys(PDEF)) { const el = $('#pf_' + k); if (!el) continue; P[k] = el.type === 'checkbox' ? el.checked : +el.value; }
+  P.set = true; P._gen++; store.set('perfil', P);
+  if (S.view === 'grafico') renderChart(); else if (S.view === 'explorar') renderList(); else if (S.view === 'comparar') renderCmp();
+  if ($('#drawer').classList.contains('open')) openDetail($('#drawer').dataset.key);
+  $('#pfBtn').classList.add('on');
+}
+function openPerfil() { renderPerfil(); $('#perfil').classList.add('open'); $('#perfil').setAttribute('aria-hidden', 'false'); $('#scrim').hidden = false; }
+function closePerfil() { $('#perfil').classList.remove('open'); $('#perfil').setAttribute('aria-hidden', 'true'); if (!$('#drawer').classList.contains('open')) $('#scrim').hidden = true; }
+$('#pfBtn').addEventListener('click', openPerfil);
+if (P.set) $('#pfBtn').classList.add('on');
+$('#pClose').addEventListener('click', closePerfil);
+$('#pBody').addEventListener('change', savePerfil);
+$('#pBody').addEventListener('click', e => { if (e.target.id === 'pfReset') { P = Object.assign({}, PDEF, { _gen: P._gen + 1 }); store.set('perfil', P); renderPerfil(); savePerfil(); } });
+$('#scrim').addEventListener('click', closePerfil);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closePerfil(); });
+const viabTag = r => { const x = viab(r); return `<span class="vtag ${x.cls}" title="Viabilidad estimada según tu perfil">Viabilidad ${x.v} · ${x.cat}</span>`; };
+
 /* ---------- gráfico de dispersión ---------- */
 const nu = v => v === '' || v == null || isNaN(+v) ? null : +v;
 const GEOC = window.GEO_CIUDADES || {}, GEOCAP = window.GEO_CAPITALES || {}, ORIG = window.GEO_ORIGENES || [];
@@ -442,6 +567,7 @@ function km(a, b) { const R = 6371, rad = x => x * Math.PI / 180, dLa = rad(b.la
 const costeTotal = r => { const p = nu(r.Precio_UE_EUR_num), v = nu(r.Coste_Vida_Mensual_EUR_aprox), e = nu(r.Duracion_ECTS); return p == null || v == null || !e ? null : p + v * 12 * e / 60; };
 const salMed = r => { const a = nu(r.Salario_Junior_Min_EUR), b = nu(r.Salario_Junior_Max_EUR); return a == null || b == null ? null : (a + b) / 2; };
 const METRICS = {
+  viab: { s: 'Viabilidad', l: 'Viabilidad de admisión según tu perfil', u: '/100', f: r => viab(r).v, b: 1, est: 1 },
   coste: { s: 'Coste total (est.)', l: 'Coste total estimado (matrícula UE + vida)', u: '€', f: costeTotal, b: -1, est: 1, log: 1 },
   precio: { s: 'Precio UE', l: 'Precio total UE', u: '€', f: r => nu(r.Precio_UE_EUR_num), b: -1, log: 1 },
   precio_nue: { s: 'Precio no UE', l: 'Precio total no UE', u: '€', f: r => nu(r.Precio_NonUE_EUR_num), b: -1, log: 1 },
@@ -542,7 +668,7 @@ function renderChart() {
   }
   $('#cLegend').innerHTML = col.groups.map(([k, l, c]) => `<button data-g="${esc(k)}" aria-pressed="${!hidden.has(k)}"><i style="background:${c}"></i>${esc(l)} <small class="muted">${pts.filter(p => p.g === k).length}</small></button>`).join('');
   const est = [mx, my].some(m => m.est), aprox = (G.x === 'dist' || G.y === 'dist') ? vis.filter(p => { const g = lugar(p.r); return g && g.aprox; }).length : 0;
-  $('#chartNote').innerHTML = `${nf.format(vis.length)} programas en el gráfico${miss.n ? ` · ${nf.format(miss.n)} no aparecen porque les falta el dato de algún eje` : ''}${G.x === 'dist' || G.y === 'dist' ? ` · distancia desde ${esc(origen.n)} hasta la primera sede citada; los online no aparecen${aprox ? ` y ${aprox} usan la capital del país (sede no reconocida)` : ''}` : ''}. ${est ? 'Salarios y coste de vida son <b>estimaciones orientativas</b>, no datos verificados; el coste total suma la matrícula UE y 12 meses de vida por cada 60 ECTS. ' : ''}Las líneas discontinuas marcan la mediana. Pasa el ratón por un punto para ver el programa y pulsa para abrir su ficha.`;
+  $('#chartNote').innerHTML = `${nf.format(vis.length)} programas en el gráfico${miss.n ? ` · ${nf.format(miss.n)} no aparecen porque les falta el dato de algún eje` : ''}${G.x === 'dist' || G.y === 'dist' ? ` · distancia desde ${esc(origen.n)} hasta la primera sede citada; los online no aparecen${aprox ? ` y ${aprox} usan la capital del país (sede no reconocida)` : ''}` : ''}. ${est ? 'Salarios y coste de vida son <b>estimaciones orientativas</b>, no datos verificados; el coste total suma la matrícula UE y 12 meses de vida por cada 60 ECTS. ' : ''}${G.x === 'viab' || G.y === 'viab' ? `La viabilidad es una estimación a partir de tu perfil${P.set ? '' : ' (ahora con <b>valores de ejemplo</b>: rellénalo en «Mi perfil»)'}. ` : ''}Las líneas discontinuas marcan la mediana. Pasa el ratón por un punto para ver el programa y pulsa para abrir su ficha.`;
 }
 ['g_x', 'g_y', 'g_c'].forEach(id => $('#' + id).addEventListener('change', e => { G[id.slice(2)] = e.target.value; if (id === 'g_c') hidden.clear(); store.set('graf', G); renderChart(); }));
 $('#g_log').addEventListener('change', e => { G.log = e.target.checked; store.set('graf', G); renderChart(); });

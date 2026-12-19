@@ -24,3 +24,8 @@ Se calcula en vivo en la web (no es una columna de la base). Un máster la recib
 - La última comprobación tiene menos de 120 días (si caduca, pierde la insignia hasta que se vuelva a verificar).
 
 No cuentan las estimaciones (salario, coste de vida, impacto de la IA), la nota mínima (casi ningún programa la fija) ni el ranking QS. En la ficha de cada máster sin insignia se listan los puntos que faltan.
+
+## Viabilidad de admisión (según «Mi perfil»)
+El botón «Mi perfil» guarda en el navegador (nunca en el repositorio) tu nota media, tu media en Estadística y Probabilidad, ECTS de programación, cartas disponibles, niveles de idioma y méritos (GRE/GMAT, investigación, publicaciones, prácticas, premios, Erasmus). Con ellos la web calcula una **viabilidad 0-100** por máster, que sirve como eje del gráfico, como orden en Explorar y aparece desglosada en cada ficha.
+
+Es una estimación orientativa: no hay datos públicos de tasas de admisión, así que la competitividad se aproxima por el tipo de centro (≈8,5 muy selectivo, ≈7,5 selectivo, ≈6,5 estándar, en escala española). Parte de 55 y suma o resta 14 puntos por punto de diferencia entre tu media y la habitual del centro; los requisitos publicados son mínimos (no llegar a la nota mínima o a dos niveles de idioma la deja por debajo de 10); restan el GRE exigido, cartas que faltan, el acceso dudoso desde Matemáticas y poca base de estadística o programación; los méritos suman más cuanto más selectivo es el centro.

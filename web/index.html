@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@500;600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=202612191022">
+<link rel="stylesheet" href="styles.css?v=202612191027">
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -31,6 +31,7 @@
     <button class="live" id="live" title="Estado de la conexión con el repositorio">
       <span class="dot" aria-hidden="true"></span><span id="liveTxt">Sin conectar</span>
     </button>
+    <button class="btn" id="pfBtn" title="Tus notas y méritos para calcular la viabilidad"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4s6.3 1.8 7.5 5.4"/></svg><span class="hide-s">Mi perfil</span></button>
     <button class="icon" id="themeBtn" title="Cambiar tema" aria-label="Cambiar tema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
   </div>
 </header>
@@ -120,6 +121,7 @@
             <option value="uni">Universidad</option>
             <option value="pais">País</option>
             <option value="reciente">Verificados recientemente</option>
+            <option value="viab">Viabilidad (según tu perfil)</option>
           </select>
           <div class="seg" role="group" aria-label="Vista">
             <button data-lay="cards" aria-pressed="true" title="Tarjetas">▦</button>
@@ -223,9 +225,13 @@
   <div class="dbody" id="dBody"></div>
 </aside>
 
+<aside class="drawer" id="perfil" aria-hidden="true" role="dialog" aria-labelledby="pTitle">
+  <div class="dhead"><h2 id="pTitle" style="font-size:17px">Mi perfil · viabilidad</h2><button class="icon" id="pClose" aria-label="Cerrar" style="margin-left:auto">✕</button></div>
+  <div class="dbody" id="pBody"></div>
+</aside>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="ciudades.js?v=202612191022"></script>
-<script src="europa.js?v=202612191022"></script>
-<script src="app.js?v=202612191022"></script>
+<script src="ciudades.js?v=202612191027"></script>
+<script src="europa.js?v=202612191027"></script>
+<script src="app.js?v=202612191027"></script>
 </body>
 </html>
