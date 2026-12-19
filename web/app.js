@@ -1,12 +1,12 @@
 /* Másteres para Matemáticas — web en vivo.
-   Lee los datos del repositorio privado miguelbzs/info-master con la API de GitHub y un token de
+   Lee los datos del repositorio público miguelbzs/info-master (sin token ni credenciales).
    solo lectura guardado en este navegador. Comprueba cada minuto si hay commits nuevos en main
    (petición condicional con ETag, no gasta cuota si no hay cambios) y, si los hay, recarga los datos. */
 (() => {
 'use strict';
 const OWNER = 'miguelbzs', REPO = 'info-master', BRANCH = 'main';
 const FILES = { base: 'data/BASE_DATOS_MASTERS_EUROPA.csv', short: 'data/shortlist.csv', estado: 'data/progreso/estado.json' };
-const POLL_MS = 60_000, POLL_PUBLIC_MS = 120_000; // sin token: 30 consultas/h, dentro del límite de 60/h de la API
+const POLL_MS = 120_000; // 30 consultas/h a la API, dentro del límite de 60/h sin autenticar
 const PAGE = 60;
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -17,8 +17,7 @@ const store = {
   set(k, v) { try { localStorage.setItem('mm_' + k, JSON.stringify(v)); } catch { } },
   del(k) { try { localStorage.removeItem('mm_' + k); } catch { } }
 };
-let sessionToken = '';
-const getToken = () => sessionToken || store.get('token', '');
+store.del('token'); // limpia tokens guardados por versiones anteriores de la web
 
 const RAMAS = { 1: 'Core cuantitativo', 2: 'IA, datos y computación', 3: 'Finanzas y riesgos', 4: 'Bio, salud y ciencias', 5: 'Ingeniería y sistemas', 6: 'Híbridos' };
 const nf = new Intl.NumberFormat('es-ES');
@@ -60,19 +59,16 @@ let F = Object.assign({}, F0, store.get('filters', {}));
 /* ---------- GitHub ---------- */
 async function gh(path, { raw = false, etag = null } = {}) {
   const h = { 'X-GitHub-Api-Version': '2022-11-28', 'Accept': raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json' };
-  if (getToken()) h['Authorization'] = 'Bearer ' + getToken();
   if (etag) h['If-None-Match'] = etag;
   const r = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/${path}`, { headers: h, cache: 'no-store' });
   if (r.status === 304) return { notModified: true };
-  if (r.status === 401) { if (!sessionToken) store.del('token'); throw new Error('El token no es válido o ha caducado. Se ha borrado: la web seguirá en modo público.'); }
-  if (r.status === 403 && r.headers.get('x-ratelimit-remaining') === '0') throw new Error('Límite de consultas de GitHub alcanzado; se reintentará más tarde. Un token opcional lo evita.');
-  if (r.status === 403 || r.status === 404) throw new Error('El token no tiene acceso de lectura a miguelbzs/info-master (revisa «Contents: Read-only» y el repositorio elegido).');
+  if (r.status === 403 && r.headers.get('x-ratelimit-remaining') === '0') throw new Error('GitHub ha limitado las consultas desde tu conexión; se reintentará en unos minutos.');
+  if (r.status === 404) throw new Error('No se encuentra el repositorio miguelbzs/info-master: ¿ha vuelto a ser privado?');
   if (!r.ok) throw new Error('GitHub respondió ' + r.status);
   return { etag: r.headers.get('ETag'), body: raw ? await r.text() : await r.json() };
 }
-// Sin token, los archivos se leen de raw.githubusercontent.com fijando el commit (sin caché ni límite de la API).
-const content = (p, sha) => getToken() ? gh(`contents/${p}?ref=${sha || BRANCH}`, { raw: true }).then(x => x.body)
-  : fetch(`https://raw.githubusercontent.com/${OWNER}/${REPO}/${sha || BRANCH}/${p}`, { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error('No se pudo leer ' + p + ' (' + r.status + ')'); return r.text(); });
+// Los archivos se leen de raw.githubusercontent.com fijando el commit (sin caché ni límite de la API).
+const content = (p, sha) => fetch(`https://raw.githubusercontent.com/${OWNER}/${REPO}/${sha || BRANCH}/${p}`, { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error('No se pudo leer ' + p + ' (' + r.status + ')'); return r.text(); });
 
 let pollTimer = null;
 async function checkRemote(force = false) {
@@ -85,7 +81,7 @@ async function checkRemote(force = false) {
     renderCommits(r.body);
     if (force || head.sha !== S.commit) await loadAll(head);
     else setLive('on');
-  } catch (e) { setLive('err', 'Error'); toast(e.message); if (!S.rows.length) showConnect(e.message); }
+  } catch (e) { const m = e instanceof TypeError ? 'No hay conexión con GitHub (sin internet o bloqueado por la red). Se reintentará solo.' : e.message; setLive('err', 'Sin conexión'); toast(m); if (!S.rows.length) showConnect(m); }
 }
 async function loadAll(head) {
   const [base, short, estado] = await Promise.all([content(FILES.base, head.sha), content(FILES.short, head.sha).catch(() => ''), content(FILES.estado, head.sha).catch(() => 'null')]);
@@ -105,14 +101,14 @@ function ingest(base, short, estado) {
   if (S.firstVisit) { S.seen = new Set(S.rows.map(keyOf)); store.set('seen', [...S.seen]); S.firstVisit = false; }
   S.newKeys = new Set(S.rows.map(keyOf).filter(k => !S.seen.has(k)));
 }
-function startPolling() { clearInterval(pollTimer); pollTimer = setInterval(() => { if (!document.hidden) checkRemote(); }, getToken() ? POLL_MS : POLL_PUBLIC_MS); }
+function startPolling() { clearInterval(pollTimer); pollTimer = setInterval(() => { if (!document.hidden) checkRemote(); }, POLL_MS); }
 let lastVis = 0;
 document.addEventListener('visibilitychange', () => { if (!document.hidden && S.source === 'github' && Date.now() - lastVis > 30_000) { lastVis = Date.now(); checkRemote(); } });
 
 function setLive(st, txt) {
   const b = $('#live'); b.className = 'live ' + (st || '');
   if (txt) { $('#liveTxt').textContent = txt; return; }
-  if (S.source === 'github') { $('#liveTxt').textContent = `En vivo · ${S.commit.slice(0, 7)} · ${ago(S.commitDate)}`; b.title = `Último commit ${new Date(S.commitDate).toLocaleString('es-ES')}. Se comprueba cada ${getToken() ? 'minuto' : '2 minutos'}; pulsa para comprobar ahora.`; }
+  if (S.source === 'github') { $('#liveTxt').textContent = `En vivo · ${S.commit.slice(0, 7)} · ${ago(S.commitDate)}`; b.title = `Último commit ${new Date(S.commitDate).toLocaleString('es-ES')}. Se comprueba cada 2 minutos; pulsa para comprobar ahora.`; }
   else if (S.source === 'file') $('#liveTxt').textContent = 'CSV local (sin conexión)';
 }
 setInterval(() => { if (S.source === 'github' && $('#live').classList.contains('on')) setLive('on'); }, 30_000);
@@ -411,29 +407,16 @@ function go(v) {
 $$('.tabs [role=tab]').forEach(b => b.addEventListener('click', () => { if (!S.rows.length) return; go(b.dataset.view); }));
 function renderAll() { updateNewBadge(); refreshMarks(''); go(S.view === 'conectar' ? 'explorar' : S.view); }
 
-/* ---------- conexión ---------- */
+/* ---------- error de carga ---------- */
 function showConnect(msg) {
   $$('.view').forEach(s => s.hidden = s.id !== 'v_conectar'); S.view = 'conectar';
-  $('#tokMsg').textContent = msg || ''; $('#tokMsg').className = 'msg' + (msg ? ' err' : '');
+  $('#errMsg').textContent = msg || '';
 }
-$('#setBtn').addEventListener('click', () => {
-  if (S.view === 'conectar' && S.rows.length) { go('explorar'); return; }
-  showConnect(getToken() ? 'Usando tu token: se comprueba cada minuto. Pega otro para cambiarlo.' : 'Modo público: no hace falta token. Si quieres, añade uno para comprobar cada minuto en vez de cada 2.');
-  $('#tokMsg').className = 'msg ok';
-});
 $('#live').addEventListener('click', () => { if (S.source !== 'file') checkRemote(true); });
-$('#backBtn').addEventListener('click', () => { if (S.rows.length) go('explorar'); else checkRemote(true); });
-$('#tokForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  const t = $('#tok').value.trim();
-  sessionToken = t; if (t && $('#tokRemember').checked) store.set('token', t); else store.del('token');
-  $('#tokMsg').className = 'msg'; $('#tokMsg').textContent = 'Conectando…';
-  try { S.etag = null; await checkRemote(true); if (S.rows.length) { $('#tok').value = ''; startPolling(); go('explorar'); } }
-  catch (err) { $('#tokMsg').className = 'msg err'; $('#tokMsg').textContent = err.message; }
-});
+$('#retryBtn').addEventListener('click', () => { $('#errMsg').textContent = 'Reintentando…'; checkRemote(true).then(() => { if (S.rows.length) startPolling(); }); });
 $('#csvFile').addEventListener('change', async e => {
   const f = e.target.files[0]; if (!f) return;
-  ingest(await f.text(), '', null); S.source = 'file'; setLive('', null); setLive(''); $('#liveTxt').textContent = 'CSV local · ' + f.name; renderAll();
+  clearInterval(pollTimer); ingest(await f.text(), '', null); S.source = 'file'; setLive(''); $('#liveTxt').textContent = 'CSV local · ' + f.name; renderAll();
 });
 
 /* ---------- tema y toast ---------- */

@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@500;600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=202612191004">
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -31,7 +31,6 @@
       <span class="dot" aria-hidden="true"></span><span id="liveTxt">Sin conectar</span>
     </button>
     <button class="icon" id="themeBtn" title="Cambiar tema" aria-label="Cambiar tema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
-    <button class="icon" id="setBtn" title="Conexión y datos" aria-label="Conexión y datos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
   </div>
 </header>
 
@@ -40,19 +39,10 @@
 <!-- ======== CONEXIÓN ======== -->
 <section class="view" id="v_conectar" hidden>
   <div class="connect">
-    <h1>Conexión con el repositorio</h1>
-    <p class="lead">Los datos se leen en directo del repositorio público <a href="https://github.com/miguelbzs/info-master" target="_blank" rel="noopener"><code>miguelbzs/info-master</code></a>. Sin token, la web comprueba cada 2 minutos si la investigación ha subido datos nuevos. Con un token opcional de solo lectura lo comprueba cada minuto.</p>
-    <p class="hint">Token opcional: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">crear token</a> → «Only select repositories» → <code>info-master</code> → Permissions: «Contents» en «Read-only».</p>
-    <form id="tokForm" class="tokform">
-      <label for="tok">Token de GitHub (opcional)</label>
-      <div class="row">
-        <input id="tok" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…">
-        <button class="btn pri" type="submit">Conectar</button>
-      </div>
-      <label class="chk"><input type="checkbox" id="tokRemember" checked> Recordar en este navegador</label>
-      <p class="msg" id="tokMsg" role="status"></p>
-    </form>
-    <p class="hint">El token solo se guarda en este navegador y solo se envía a <code>api.github.com</code>. <button type="button" class="txtbtn" id="backBtn">Volver a la web</button> · <label class="linklike" for="csvFile">Abrir un CSV descargado</label></p>
+    <h1>No se han podido cargar los datos</h1>
+    <p class="lead">La web lee los datos en directo del repositorio público <a href="https://github.com/miguelbzs/info-master" target="_blank" rel="noopener"><code>miguelbzs/info-master</code></a> y no ha podido conectar.</p>
+    <p class="msg err" id="errMsg" role="status"></p>
+    <p style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn pri" id="retryBtn">Reintentar</button> <label class="btn" for="csvFile">Abrir un CSV descargado</label></p>
     <input type="file" id="csvFile" accept=".csv,text/csv" hidden>
   </div>
 </section>
@@ -199,7 +189,7 @@
 </aside>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="europa.js"></script>
-<script src="app.js"></script>
+<script src="europa.js?v=202612191004"></script>
+<script src="app.js?v=202612191004"></script>
 </body>
 </html>
