@@ -15,3 +15,12 @@ Dirección: **https://miguelbzs.github.io/info-master/** (GitHub Pages; se repub
 ## Otras formas de abrirla
 - **En local:** descarga la carpeta `web/` y abre `index.html`.
 - **Sin conexión:** si GitHub no responde, la página permite abrir un CSV descargado (sin actualización automática).
+
+## Insignia «✓ Verificado»
+Se calcula en vivo en la web (no es una columna de la base). Un máster la recibe solo si **todos** sus datos comprobables están confirmados en la web oficial:
+- `Fuente_Tipo` = Oficial, `Idioma_Verificado` = Sí y ningún campo menciona agregadores o terceros.
+- Ninguno de estos campos está vacío o en «No publicado»: enlace, idioma, requisito de idioma, requisitos de acceso, prerrequisitos, GRE/GMAT, cartas, ECTS, plazos, cierre 2027-28, fecha de inicio, precio UE y no UE, modalidad, becas y acceso a doctorado.
+- Idioma, modalidad, duración, inicio, cierre y precios no llevan marcas de provisional («no publicado», «pendiente de», «aproximado», «estimado»…).
+- La última comprobación tiene menos de 120 días (si caduca, pierde la insignia hasta que se vuelva a verificar).
+
+No cuentan las estimaciones (salario, coste de vida, impacto de la IA), la nota mínima (casi ningún programa la fija) ni el ranking QS. En la ficha de cada máster sin insignia se listan los puntos que faltan.

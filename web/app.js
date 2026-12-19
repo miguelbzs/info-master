@@ -29,6 +29,31 @@ const ago = t => { const s = (Date.now() - t) / 1000; if (s < 60) return 'hace u
 const keyOf = r => (r.Universidad + '|' + r.Nombre_Master).toLowerCase();
 const isNP = v => !v || /^(no publicado|requiere consultar|no especificado|verificar)/i.test(String(v).trim());
 const dudoso = r => /^\s*dudoso/i.test(r.Observaciones || '') || /\bdudoso\b/i.test((r.Observaciones || '').slice(0, 120));
+/* Insignia «Verificado»: TODOS los datos comprobables confirmados en la web oficial. Se calcula en
+   vivo: fuente oficial, idioma verificado, ningún dato de agregador, ningún campo comprobable
+   vacío o «No publicado», precio/fechas/duración sin marcas de provisional, plazo 2027-28 publicado
+   y comprobación de menos de 120 días.
+   Quedan fuera las estimaciones (salario, coste de vida, impacto IA), la nota mínima (la mayoría
+   de programas no la fija) y el ranking QS (no existe para la mayoría). */
+const VERIF_CAMPOS = { Link_Oficial: 'Enlace oficial', Idioma: 'Idioma', Requisitos_Idioma: 'Requisito de idioma', Requisitos_Acceso: 'Requisitos de acceso', Prerrequisitos_Especificos: 'Prerrequisitos', GRE_GMAT: 'GRE/GMAT', Cartas_Recomendacion: 'Cartas', Duracion_ECTS: 'Duración (ECTS)', Plazo_Admision_ISO: 'Plazos de admisión', Plazo_Cierre_ISO: 'Cierre 2027-28', Fecha_Inicio: 'Fecha de inicio', Precio_UE_EUR_num: 'Precio UE', Precio_NonUE_EUR_num: 'Precio no UE', Modalidad: 'Modalidad', Becas_Disponibles: 'Becas', Acceso_Doctorado: 'Acceso a doctorado' };
+const NPV = v => !String(v ?? '').trim() || /^(no publicado|requiere consultar|no especificado|verificar|no indicado)/i.test(String(v).trim());
+const VCACHE = new WeakMap();
+function verificacion(r) {
+  if (VCACHE.has(r)) return VCACHE.get(r);
+  const f = [];
+  if (r.Fuente_Tipo !== 'Oficial') f.push('Fuente no exclusivamente oficial (' + (r.Fuente_Tipo || '—') + ')');
+  if (r.Idioma_Verificado !== 'Sí') f.push('Idioma de docencia sin verificar');
+  if (Object.entries(r).some(([c, v]) => c !== 'Notas_Migracion' && /agregador|terceros/i.test(v))) f.push('Algún dato procede de un agregador');
+  for (const [c, l] of Object.entries(VERIF_CAMPOS)) if (NPV(r[c])) f.push(l + ': no publicado o sin comprobar');
+  const PROV = /no publicad|sin publicar|por confirmar|pendiente de|estimad|aproximad|no confirmad|verificar/i;
+  for (const c of ['Idioma', 'Modalidad', 'Duracion_ECTS', 'Fecha_Inicio', 'Plazo_Cierre_ISO', 'Precio_UE_EUR_num', 'Precio_NonUE_EUR_num', 'Precio_Notas'])
+    if (!NPV(r[c]) && PROV.test(r[c])) f.push((VERIF_CAMPOS[c] || 'Detalle del precio') + ': dato provisional o no confirmado');
+  const d = r.Fecha_Verificacion ? (today() - new Date(r.Fecha_Verificacion + 'T00:00:00')) / 864e5 : 1e9;
+  if (!(d <= 120)) f.push('Última comprobación hace más de 120 días');
+  const out = { ok: !f.length, faltan: f }; VCACHE.set(r, out); return out;
+}
+const isVerif = r => verificacion(r).ok;
+
 
 /* ---------- CSV ---------- */
 function parseCSV(txt, sep = ';') {
@@ -53,7 +78,7 @@ const S = {
   favs: new Set(store.get('favs', [])), cmp: store.get('cmp', []), seen: new Set(store.get('seen', [])), firstVisit: !store.get('seen', null),
   lay: store.get('lay', 'cards'), sort: store.get('sort', 'plazo'), shown: PAGE, view: 'explorar', etag: null, newKeys: new Set()
 };
-const F0 = { q: '', rama: [], pais: [], idioma: [], precio: 50000, sinprecio: true, plazo: '', car: [], ia: [], mod: [], gratis: false, nodud: false, fav: false, short: false, nuevo: false };
+const F0 = { q: '', rama: [], pais: [], idioma: [], precio: 50000, sinprecio: true, plazo: '', car: [], ia: [], mod: [], gratis: false, nodud: false, verif: false, fav: false, short: false, nuevo: false };
 let F = Object.assign({}, F0, store.get('filters', {}));
 
 /* ---------- GitHub ---------- */
@@ -131,6 +156,7 @@ function pass(r, skip) {
   if (skip !== 'ia' && F.ia.length && !F.ia.includes(r.Impacto_IA)) return false;
   if (skip !== 'mod' && F.mod.length && !F.mod.includes(r.Modalidad)) return false;
   if (F.nodud && dudoso(r)) return false;
+  if (F.verif && !isVerif(r)) return false;
   if (F.fav && !S.favs.has(keyOf(r))) return false;
   if (F.short && !S.short.has(keyOf(r))) return false;
   if (F.nuevo && !S.newKeys.has(keyOf(r))) return false;
@@ -166,7 +192,7 @@ function renderFilters() {
   chipGroup($('#f_ia'), 'ia', ['Bajo', 'Medio', 'Alto']);
   chipGroup($('#f_mod'), 'mod', ['Presencial', 'Online', 'Hibrido'], v => v === 'Hibrido' ? 'Híbrido' : v);
   $('#f_q').value = F.q; $('#f_precio').value = F.precio; $('#f_sinprecio').checked = F.sinprecio; $('#f_plazo').value = F.plazo;
-  ['gratis', 'nodud', 'fav', 'short', 'nuevo'].forEach(k => $('#f_' + k).checked = F[k]);
+  ['gratis', 'nodud', 'verif', 'fav', 'short', 'nuevo'].forEach(k => $('#f_' + k).checked = F[k]);
   $('#o_precio').textContent = F.precio >= 50000 ? 'sin límite' : nf.format(F.precio) + ' €';
   const n = Object.keys(F0).filter(k => JSON.stringify(F[k]) !== JSON.stringify(F0[k])).length;
   $('#fCount').hidden = !n; $('#fCount').textContent = n;
@@ -176,7 +202,7 @@ function renderFilters() {
   ['rama', 'pais', 'idioma', 'car', 'ia', 'mod'].forEach(k => F[k].forEach(v => act.push([k, v, k === 'rama' ? RAMAS[v] : v])));
   if (F.precio < 50000) act.push(['precio', null, '≤ ' + nf.format(F.precio) + ' €']);
   if (F.plazo) act.push(['plazo', null, $('#f_plazo').selectedOptions[0].text]);
-  ({ gratis: 'Gratis UE', nodud: 'Sin dudosos', fav: 'Favoritos', short: 'Shortlist', nuevo: 'Nuevos' }); ['gratis', 'nodud', 'fav', 'short', 'nuevo'].forEach(k => F[k] && act.push([k, null, { gratis: 'Gratis UE', nodud: 'Sin dudosos', fav: 'Favoritos', short: 'Shortlist', nuevo: 'Nuevos' }[k]]));
+  ['gratis', 'nodud', 'verif', 'fav', 'short', 'nuevo'].forEach(k => F[k] && act.push([k, null, { gratis: 'Gratis UE', nodud: 'Sin dudosos', verif: 'Verificados', fav: 'Favoritos', short: 'Shortlist', nuevo: 'Nuevos' }[k]]));
   $('#activeF').innerHTML = act.map(([k, v, t]) => `<button class="chip" data-rm="${k}" data-v="${esc(v ?? '')}">${esc(t)} ✕</button>`).join('');
 }
 function setF(patch) { Object.assign(F, patch); store.set('filters', F); S.shown = PAGE; renderExplore(); if (S.view === 'plazos') renderPlazos(); if (S.view === 'grafico') renderChart(); }
@@ -191,7 +217,7 @@ $('#f_precio').addEventListener('input', e => { $('#o_precio').textContent = +e.
 $('#f_precio').addEventListener('change', e => setF({ precio: +e.target.value }));
 $('#f_sinprecio').addEventListener('change', e => setF({ sinprecio: e.target.checked }));
 $('#f_plazo').addEventListener('change', e => setF({ plazo: e.target.value }));
-['gratis', 'nodud', 'fav', 'short', 'nuevo'].forEach(k => $('#f_' + k).addEventListener('change', e => setF({ [k]: e.target.checked })));
+['gratis', 'nodud', 'verif', 'fav', 'short', 'nuevo'].forEach(k => $('#f_' + k).addEventListener('change', e => setF({ [k]: e.target.checked })));
 $('#clearF').addEventListener('click', () => setF(JSON.parse(JSON.stringify(F0))));
 $('#f_sort').addEventListener('change', e => { S.sort = e.target.value; store.set('sort', S.sort); S.shown = PAGE; renderList(); });
 $$('.seg button').forEach(b => b.addEventListener('click', () => { S.lay = b.dataset.lay; store.set('lay', S.lay); renderList(); }));
@@ -207,7 +233,7 @@ function renderKPIs(list) {
   const done = S.estado ? S.estado.paises.filter(p => p.estado === 'completado').length : 0;
   $('#kpis').innerHTML = [
     [nf.format(S.rows.length), 'programas en la base'],
-    [nf.format(list.length), 'con tus filtros'],
+    [nf.format(list.length), `con tus filtros · ${nf.format(list.filter(isVerif).length)} verificados`],
     [open, 'cierran en 30 días', open ? 'hot' : ''],
     [`${done}<small style="font-size:15px;color:var(--faint)">/${S.estado ? S.estado.paises.length : 32}</small>`, `países completados · ${paises} con datos`],
     [S.favs.size, 'favoritos']
@@ -220,7 +246,7 @@ function cardHTML(r) {
   return `<article class="card" data-key="${esc(k)}" style="--rc:var(--r${esc(r.Rama)})" tabindex="0">
     <div class="cardact"><button class="fav" data-fav="${esc(k)}" aria-pressed="${S.favs.has(k)}" title="Favorito">${S.favs.has(k) ? '★' : '☆'}</button><button data-cmp="${esc(k)}" aria-pressed="${S.cmp.includes(k)}" title="Comparar">⇄</button></div>
     <div class="uni"><span>${esc(r.Universidad)}</span></div>
-    <h3>${esc(r.Nombre_Master)}</h3>
+    <h3>${esc(r.Nombre_Master)}${isVerif(r) ? ' <span class="vbadge" title="Todos los datos comprobables confirmados en la web oficial">✓ Verificado</span>' : ''}</h3>
     <div class="tags">
       ${S.newKeys.has(k) ? '<span class="tag new">Nuevo</span>' : ''}
       ${S.short.has(k) ? `<span class="tag sl">Shortlist P${esc(S.short.get(k)['Prioridad(1-3)'])}</span>` : ''}
@@ -246,7 +272,7 @@ function renderList() {
   if (S.lay === 'cards') { el.className = 'cards'; el.innerHTML = show.map(cardHTML).join(''); }
   else {
     el.className = 'tablewrap';
-    el.innerHTML = `<table><thead><tr><th data-s="uni">Universidad</th><th data-s="nombre">Máster</th><th data-s="pais">País</th><th>Idioma</th><th>ECTS</th><th data-s="precio">Precio UE</th><th data-s="plazo">Cierre</th><th>IA</th><th></th></tr></thead><tbody>${show.map(r => { const k = keyOf(r), d = daysTo(r.Plazo_Cierre_ISO); return `<tr data-key="${esc(k)}" style="--rc:var(--r${esc(r.Rama)})"><td>${esc(r.Universidad)}</td><td><span class="rdot"></span>${esc(r.Nombre_Master)}${dudoso(r) ? ' <span class="tag dud">dudoso</span>' : ''}${S.newKeys.has(k) ? ' <span class="tag new">nuevo</span>' : ''}</td><td>${esc(r.Pais)}</td><td>${esc(r.Idioma)}</td><td class="n">${esc(r.Duracion_ECTS)}</td><td class="n">${eur(r.Precio_UE_EUR_num)}</td><td class="n">${r.Plazo_Cierre_ISO ? esc(r.Plazo_Cierre_ISO) + (d != null && d >= 0 ? ` <small>(${d} d)</small>` : '') : '—'}</td><td>${esc(r.Impacto_IA)}</td><td><button class="icon" data-fav="${esc(k)}" aria-pressed="${S.favs.has(k)}" title="Favorito">${S.favs.has(k) ? '★' : '☆'}</button></td></tr>`; }).join('')}</tbody></table>`;
+    el.innerHTML = `<table><thead><tr><th data-s="uni">Universidad</th><th data-s="nombre">Máster</th><th data-s="pais">País</th><th>Idioma</th><th>ECTS</th><th data-s="precio">Precio UE</th><th data-s="plazo">Cierre</th><th>IA</th><th></th></tr></thead><tbody>${show.map(r => { const k = keyOf(r), d = daysTo(r.Plazo_Cierre_ISO); return `<tr data-key="${esc(k)}" style="--rc:var(--r${esc(r.Rama)})"><td>${esc(r.Universidad)}</td><td><span class="rdot"></span>${esc(r.Nombre_Master)}${isVerif(r) ? ' <span class="vbadge sm" title="Todos los datos verificados">✓</span>' : ''}${dudoso(r) ? ' <span class="tag dud">dudoso</span>' : ''}${S.newKeys.has(k) ? ' <span class="tag new">nuevo</span>' : ''}</td><td>${esc(r.Pais)}</td><td>${esc(r.Idioma)}</td><td class="n">${esc(r.Duracion_ECTS)}</td><td class="n">${eur(r.Precio_UE_EUR_num)}</td><td class="n">${r.Plazo_Cierre_ISO ? esc(r.Plazo_Cierre_ISO) + (d != null && d >= 0 ? ` <small>(${d} d)</small>` : '') : '—'}</td><td>${esc(r.Impacto_IA)}</td><td><button class="icon" data-fav="${esc(k)}" aria-pressed="${S.favs.has(k)}" title="Favorito">${S.favs.has(k) ? '★' : '☆'}</button></td></tr>`; }).join('')}</tbody></table>`;
   }
   $('#moreBtn').hidden = list.length <= S.shown;
   $('#moreBtn').textContent = `Mostrar más (${nf.format(list.length - S.shown)} restantes)`;
@@ -288,11 +314,14 @@ function openDetail(k) {
   $('#dBody').innerHTML = `
     <div class="uni">${esc(r.Universidad)} · ${esc(r.Caracter === 'Publica' ? 'Pública' : r.Caracter)} · ${esc(r.Ciudad)}, ${esc(r.Pais)}</div>
     <h2 id="dTitle">${esc(r.Nombre_Master)}</h2>
+    ${(() => { const v = verificacion(r); return v.ok
+      ? `<div class="vbox ok"><span class="vbadge">✓ Verificado</span> Todos los datos comprobables están confirmados en la web oficial (comprobación del ${esc(r.Fecha_Verificacion)}). Salario, coste de vida e impacto de la IA siguen siendo estimaciones.</div>`
+      : `<details class="vbox"><summary>Sin insignia de verificado · ${v.faltan.length} punto${v.faltan.length > 1 ? 's' : ''} pendiente${v.faltan.length > 1 ? 's' : ''}</summary><ul>${v.faltan.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>`; })()}
     <div class="tags" style="display:flex;flex-wrap:wrap;gap:5px;--rc:var(--r${esc(r.Rama)})">
       <span class="tag r">${esc(RAMAS[r.Rama] || '')} · ${esc(r.Subrama)}</span>
       ${dudoso(r) ? '<span class="tag dud">Dudoso: motivo en Observaciones</span>' : ''}
       ${S.short.has(k) ? `<span class="tag sl">Shortlist · prioridad ${esc(S.short.get(k)['Prioridad(1-3)'])}</span>` : ''}
-      <span class="tag">Fuente: ${esc(r.Fuente_Tipo)}</span><span class="tag">Verificado ${esc(r.Fecha_Verificacion)}</span>
+      <span class="tag">Fuente: ${esc(r.Fuente_Tipo)}</span><span class="tag">Comprobado ${esc(r.Fecha_Verificacion)}</span>
     </div>
     ${link ? `<p style="margin:14px 0 0"><a class="btn pri" href="${esc(link)}" target="_blank" rel="noopener">Web oficial del máster ↗</a></p>` : ''}
     <div class="facts">
@@ -358,6 +387,7 @@ function renderCmp() {
     ['Becas', r => val(r.Becas_Disponibles)],
     ['Ranking QS', r => val(r.Ranking_QS_Materia)],
     ['Doctorado', r => val(r.Acceso_Doctorado)],
+    ['Verificado', r => isVerif(r) ? '<span class="vbadge">✓ Verificado</span>' : `No (${verificacion(r).faltan.length} pendientes)`],
     ['Dudoso', r => dudoso(r) ? 'Sí (ver detalle)' : 'No']
   ];
   $('#cmp').innerHTML = `<table class="cmptab"><thead><tr><th></th>${rs.map(r => `<td>${esc(r.Nombre_Master)}<div style="margin-top:6px;display:flex;gap:6px"><button class="btn" data-open="${esc(keyOf(r))}">Detalle</button><button class="btn" data-cmp="${esc(keyOf(r))}">Quitar</button></div></td>`).join('')}</tr></thead><tbody>${rows.map(([l, f, c, op]) => { const b = c ? best(c, op) : null; return `<tr><th>${l}</th>${rs.map(r => `<td class="${b != null && r[c] !== '' && +r[c] === b ? 'b' : ''}" ${b != null && r[c] !== '' && +r[c] === b ? 'style="background:var(--ok-sub)"' : ''}>${f(r)}</td>`).join('')}</tr>`; }).join('')}</tbody></table>`;

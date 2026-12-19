@@ -303,3 +303,11 @@ dl.kv dt{color:var(--faint)}dl.kv dd{margin:0;overflow-wrap:anywhere}
 .best li span{color:var(--mute);font-size:13px}
 .best li .v{font:12.5px var(--mono);color:var(--mute);text-align:right;white-space:nowrap}
 @media (max-width:860px){.chartctl>label{flex:1 1 140px}.chartctl select{max-width:none;width:100%}.chartchk{margin-left:0}.best li{grid-template-columns:24px 1fr}.best li .v{grid-column:2;text-align:left}}
+
+/* ---------- insignia verificado ---------- */
+.vbadge{display:inline-flex;align-items:center;gap:3px;vertical-align:2px;font:600 11.5px var(--sans);letter-spacing:.01em;color:var(--ok);background:var(--ok-sub);border:1px solid color-mix(in oklab,var(--ok) 35%,transparent);border-radius:99px;padding:0 8px;line-height:19px;white-space:nowrap}
+.vbadge.sm{padding:0 5px;font-size:11px}
+.vbox{margin:4px 0 10px;padding:10px 12px;border-radius:var(--rad-s);background:var(--bg2);font-size:13.5px;color:var(--mute)}
+.vbox.ok{background:var(--ok-sub);color:var(--ink)}
+.vbox summary{cursor:pointer;color:var(--mute)}
+.vbox ul{margin:8px 0 0;padding-left:20px}
