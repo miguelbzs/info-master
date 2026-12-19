@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Másteres para Matemáticas</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%233b5bdb'/%3E%3Ctext x='16' y='22' font-size='17' text-anchor='middle' fill='white' font-family='Georgia'%3E%E2%88%91%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@500;600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<header class="top">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">∑</span>
+    <div><b>Másteres para Matemáticas</b><small>UE · EEE · Reino Unido · Suiza</small></div>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Vistas">
+    <button role="tab" data-view="explorar" aria-selected="true">Explorar</button>
+    <button role="tab" data-view="plazos">Plazos</button>
+    <button role="tab" data-view="comparar">Comparar <span class="badge" id="cmpCount" hidden>0</span></button>
+    <button role="tab" data-view="cobertura">Cobertura</button>
+    <button role="tab" data-view="novedades">Novedades <span class="badge acc" id="newCount" hidden>0</span></button>
+  </nav>
+  <div class="topright">
+    <button class="live" id="live" title="Estado de la conexión con el repositorio">
+      <span class="dot" aria-hidden="true"></span><span id="liveTxt">Sin conectar</span>
+    </button>
+    <button class="icon" id="themeBtn" title="Cambiar tema" aria-label="Cambiar tema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+    <button class="icon" id="setBtn" title="Conexión y datos" aria-label="Conexión y datos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ======== CONEXIÓN ======== -->
+<section class="view" id="v_conectar" hidden>
+  <div class="connect">
+    <h1>Conecta la web con tu repositorio</h1>
+    <p class="lead">Los datos viven en <code>miguelbzs/info-master</code>, que es privado. Esta página no lleva ningún dato dentro: los lee en tu navegador con un token de <b>solo lectura</b>, y cada vez que la investigación sube un commit la página lo detecta y se actualiza sola.</p>
+    <ol class="steps">
+      <li>Abre <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → Settings → Fine-grained tokens → Generate new token</a>.</li>
+      <li><b>Repository access:</b> «Only select repositories» → <code>info-master</code>.</li>
+      <li><b>Permissions → Repository → Contents:</b> «Read-only» (Metadata se añade sola). Nada más.</li>
+      <li>Ponle la caducidad que quieras, genera el token y pégalo aquí.</li>
+    </ol>
+    <form id="tokForm" class="tokform">
+      <label for="tok">Token de GitHub</label>
+      <div class="row">
+        <input id="tok" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…" required>
+        <button class="btn pri" type="submit">Conectar</button>
+      </div>
+      <label class="chk"><input type="checkbox" id="tokRemember" checked> Recordar en este navegador</label>
+      <p class="msg" id="tokMsg" role="status"></p>
+    </form>
+    <p class="hint">El token solo se guarda en este navegador y solo se envía a <code>api.github.com</code>. Si no quieres usar token, puedes <label class="linklike" for="csvFile">abrir un CSV descargado</label> del repositorio.</p>
+    <input type="file" id="csvFile" accept=".csv,text/csv" hidden>
+  </div>
+</section>
+
+<!-- ======== EXPLORAR ======== -->
+<section class="view" id="v_explorar">
+  <div class="kpis" id="kpis"></div>
+  <div class="explore">
+    <aside class="rail" id="rail" aria-label="Filtros">
+      <div class="railhead">
+        <h2>Filtros</h2>
+        <button class="txtbtn" id="clearF">Limpiar</button>
+        <button class="icon only-m" id="closeRail" aria-label="Cerrar filtros">✕</button>
+      </div>
+      <div class="fgroup">
+        <label class="flabel" for="f_q">Buscar</label>
+        <input id="f_q" type="search" placeholder="Universidad, máster, ciudad, tema…">
+      </div>
+      <div class="fgroup">
+        <span class="flabel">Rama</span>
+        <div class="chips" id="f_rama"></div>
+      </div>
+      <div class="fgroup">
+        <span class="flabel">País</span>
+        <div class="chips wrapmore" id="f_pais"></div>
+      </div>
+      <div class="fgroup">
+        <span class="flabel">Idioma</span>
+        <div class="chips" id="f_idioma"></div>
+      </div>
+      <div class="fgroup">
+        <label class="flabel" for="f_precio">Precio total UE máximo <output id="o_precio"></output></label>
+        <input id="f_precio" type="range" min="0" max="50000" step="500" value="50000">
+        <label class="chk"><input type="checkbox" id="f_sinprecio" checked> Incluir los que no publican precio</label>
+      </div>
+      <div class="fgroup">
+        <label class="flabel" for="f_plazo">Plazo de solicitud 2027-28</label>
+        <select id="f_plazo">
+          <option value="">Cualquiera</option>
+          <option value="abierto">Con cierre publicado y aún abierto</option>
+          <option value="30">Cierra en los próximos 30 días</option>
+          <option value="90">Cierra en los próximos 90 días</option>
+          <option value="sin">Sin cierre publicado</option>
+        </select>
+      </div>
+      <div class="fgroup two">
+        <div><span class="flabel">Carácter</span><div class="chips" id="f_car"></div></div>
+        <div><span class="flabel">Impacto IA</span><div class="chips" id="f_ia"></div></div>
+      </div>
+      <div class="fgroup">
+        <span class="flabel">Modalidad</span>
+        <div class="chips" id="f_mod"></div>
+      </div>
+      <div class="fgroup toggles">
+        <label class="sw"><input type="checkbox" id="f_gratis"><span></span>Gratis para UE</label>
+        <label class="sw"><input type="checkbox" id="f_nodud"><span></span>Ocultar dudosos</label>
+        <label class="sw"><input type="checkbox" id="f_fav"><span></span>Solo favoritos</label>
+        <label class="sw"><input type="checkbox" id="f_short"><span></span>Solo shortlist</label>
+        <label class="sw"><input type="checkbox" id="f_nuevo"><span></span>Solo nuevos para mí</label>
+      </div>
+    </aside>
+
+    <div class="results">
+      <div class="reshead">
+        <button class="btn only-m" id="openRail">Filtros <span class="badge" id="fCount" hidden></span></button>
+        <p id="resCount" aria-live="polite"></p>
+        <div class="resctl">
+          <label class="sr" for="f_sort">Ordenar</label>
+          <select id="f_sort">
+            <option value="plazo">Cierre más próximo</option>
+            <option value="precio">Precio UE (menor primero)</option>
+            <option value="nombre">Nombre del máster</option>
+            <option value="uni">Universidad</option>
+            <option value="pais">País</option>
+            <option value="reciente">Verificados recientemente</option>
+          </select>
+          <div class="seg" role="group" aria-label="Vista">
+            <button data-lay="cards" aria-pressed="true" title="Tarjetas">▦</button>
+            <button data-lay="table" aria-pressed="false" title="Tabla">☰</button>
+          </div>
+        </div>
+      </div>
+      <div class="activef" id="activeF"></div>
+      <div id="list" class="cards"></div>
+      <button class="btn more" id="moreBtn" hidden>Mostrar más</button>
+    </div>
+  </div>
+</section>
+
+<!-- ======== PLAZOS ======== -->
+<section class="view" id="v_plazos" hidden>
+  <div class="vhead">
+    <h1>Calendario de plazos 2027-28</h1>
+    <p class="lead">Cierres de solicitud publicados para un solicitante UE, de los programas que pasan tus filtros de «Explorar». <span id="plazoNote"></span></p>
+  </div>
+  <div id="timeline" class="timeline"></div>
+</section>
+
+<!-- ======== COMPARAR ======== -->
+<section class="view" id="v_comparar" hidden>
+  <div class="vhead">
+    <h1>Comparar</h1>
+    <p class="lead">Marca hasta 4 programas con <span class="kbd">⇄</span> en Explorar para verlos lado a lado.</p>
+  </div>
+  <div id="cmp" class="cmpwrap"></div>
+</section>
+
+<!-- ======== COBERTURA ======== -->
+<section class="view" id="v_cobertura" hidden>
+  <div class="vhead">
+    <h1>Cobertura de la investigación</h1>
+    <p class="lead" id="cobLead"></p>
+  </div>
+  <div class="cob">
+    <figure class="map" id="map"></figure>
+    <div class="coblist" id="cobList"></div>
+  </div>
+</section>
+
+<!-- ======== NOVEDADES ======== -->
+<section class="view" id="v_novedades" hidden>
+  <div class="vhead">
+    <h1>Novedades</h1>
+    <p class="lead">Últimos commits de la investigación y programas que no habías visto. <button class="txtbtn" id="markSeen">Marcar todo como visto</button></p>
+  </div>
+  <div class="news">
+    <div><h2>Commits recientes</h2><ol class="commits" id="commits"></ol></div>
+    <div><h2>Programas nuevos para ti <span class="muted" id="newLbl"></span></h2><div id="newList" class="cards compact"></div></div>
+  </div>
+</section>
+</main>
+
+<!-- ======== DETALLE ======== -->
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-labelledby="dTitle" role="dialog">
+  <div class="dhead">
+    <button class="icon" id="dClose" aria-label="Cerrar">✕</button>
+    <div class="dact">
+      <button class="btn" id="dFav">☆ Favorito</button>
+      <button class="btn" id="dCmp">⇄ Comparar</button>
+    </div>
+  </div>
+  <div class="dbody" id="dBody"></div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="europa.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
