@@ -1,6 +1,8 @@
 # Web de exploración de másteres
 
-Página estática (`index.html`, `styles.css`, `app.js`, `europa.js`) para explorar la base de másteres con más comodidad que el artefacto: filtros con recuentos, tarjetas o tabla, ficha de detalle, calendario de plazos, comparador de hasta 4 programas, mapa de cobertura y novedades.
+Página estática (`index.html`, `styles.css`, `app.js`, `europa.js`, `ciudades.js`) para explorar la base de másteres con más comodidad que el artefacto: filtros con recuentos, tarjetas o tabla, ficha de detalle, **gráfico de dispersión** (ejes a elegir: coste total, precio, salario estimado, coste de vida, años de salario para pagarlo, distancia desde tu ciudad, ECTS, días al cierre, impacto de la IA; zona favorable y top 10), calendario de plazos, comparador de hasta 4 programas, mapa de cobertura y novedades.
+
+`ciudades.js` (coordenadas de las sedes, de GeoNames) lo regenera `scripts/geocodificar_ciudades.js` en cada publicación, que se lanza también cuando cambia la base consolidada.
 
 Dirección: **https://miguelbzs.github.io/info-master/** (GitHub Pages; se republica sola con cada cambio en `web/`).
 

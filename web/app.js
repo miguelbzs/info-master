@@ -179,7 +179,7 @@ function renderFilters() {
   ({ gratis: 'Gratis UE', nodud: 'Sin dudosos', fav: 'Favoritos', short: 'Shortlist', nuevo: 'Nuevos' }); ['gratis', 'nodud', 'fav', 'short', 'nuevo'].forEach(k => F[k] && act.push([k, null, { gratis: 'Gratis UE', nodud: 'Sin dudosos', fav: 'Favoritos', short: 'Shortlist', nuevo: 'Nuevos' }[k]]));
   $('#activeF').innerHTML = act.map(([k, v, t]) => `<button class="chip" data-rm="${k}" data-v="${esc(v ?? '')}">${esc(t)} ✕</button>`).join('');
 }
-function setF(patch) { Object.assign(F, patch); store.set('filters', F); S.shown = PAGE; renderExplore(); if (S.view === 'plazos') renderPlazos(); }
+function setF(patch) { Object.assign(F, patch); store.set('filters', F); S.shown = PAGE; renderExplore(); if (S.view === 'plazos') renderPlazos(); if (S.view === 'grafico') renderChart(); }
 document.addEventListener('click', e => {
   const c = e.target.closest('.chip[data-k]');
   if (c) { const k = c.dataset.k, v = c.dataset.v; setF({ [k]: F[k].includes(v) ? F[k].filter(x => x !== v) : [...F[k], v] }); return; }
@@ -196,7 +196,7 @@ $('#clearF').addEventListener('click', () => setF(JSON.parse(JSON.stringify(F0))
 $('#f_sort').addEventListener('change', e => { S.sort = e.target.value; store.set('sort', S.sort); S.shown = PAGE; renderList(); });
 $$('.seg button').forEach(b => b.addEventListener('click', () => { S.lay = b.dataset.lay; store.set('lay', S.lay); renderList(); }));
 $('#moreBtn').addEventListener('click', () => { S.shown += PAGE; renderList(); });
-$('#openRail').addEventListener('click', () => { $('#rail').classList.add('open'); $('#scrim').hidden = false; });
+document.addEventListener('click', e => { if (e.target.closest('.openRail')) { $('#rail').classList.add('open'); $('#scrim').hidden = false; } });
 $('#closeRail').addEventListener('click', closeRail);
 function closeRail() { $('#rail').classList.remove('open'); if (!$('#drawer').classList.contains('open')) $('#scrim').hidden = true; }
 
@@ -275,6 +275,7 @@ function refreshMarks(k) {
   if ($('#drawer').classList.contains('open') && $('#drawer').dataset.key === k) setDrawerBtns(k);
   renderKPIs(filtered());
   if (S.view === 'comparar') renderCmp();
+  if (S.view === 'grafico' && k) renderChart();
 }
 
 /* ---------- detalle ---------- */
@@ -396,12 +397,142 @@ function updateNewBadge() { const n = S.newKeys.size; $('#newCount').hidden = !n
 $('#newList').addEventListener('click', e => { if (e.target.closest('[data-fav],[data-cmp]')) return; const it = e.target.closest('[data-key]'); if (it) openDetail(it.dataset.key); });
 $('#markSeen').addEventListener('click', () => { S.rows.forEach(r => S.seen.add(keyOf(r))); store.set('seen', [...S.seen]); S.newKeys.clear(); updateNewBadge(); renderNews(); renderList(); });
 
+/* ---------- gráfico de dispersión ---------- */
+const nu = v => v === '' || v == null || isNaN(+v) ? null : +v;
+const GEOC = window.GEO_CIUDADES || {}, GEOCAP = window.GEO_CAPITALES || {}, ORIG = window.GEO_ORIGENES || [];
+let origen = store.get('origen', null) || (() => { const m = ORIG.find(o => o[0] === 'Madrid'); return m ? { n: 'Madrid', lat: m[1], lon: m[2] } : { n: 'Madrid', lat: 40.4165, lon: -3.7026 }; })();
+function lugar(r) {
+  const g = GEOC[r.Ciudad + '|' + r.Pais];
+  if (g && g.online) return { online: true };
+  if (g) return { ...g, aprox: false };
+  const p = (r.Pais.match(/^Multipaís \(([^,)]+)/) || [])[1] || r.Pais, c = GEOCAP[p.trim()];
+  return c ? { ...c, aprox: true } : null;
+}
+function km(a, b) { const R = 6371, rad = x => x * Math.PI / 180, dLa = rad(b.lat - a.lat), dLo = rad(b.lon - a.lon); const h = Math.sin(dLa / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLo / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); }
+const costeTotal = r => { const p = nu(r.Precio_UE_EUR_num), v = nu(r.Coste_Vida_Mensual_EUR_aprox), e = nu(r.Duracion_ECTS); return p == null || v == null || !e ? null : p + v * 12 * e / 60; };
+const salMed = r => { const a = nu(r.Salario_Junior_Min_EUR), b = nu(r.Salario_Junior_Max_EUR); return a == null || b == null ? null : (a + b) / 2; };
+const METRICS = {
+  coste: { s: 'Coste total (est.)', l: 'Coste total estimado (matrícula UE + vida)', u: '€', f: costeTotal, b: -1, est: 1, log: 1 },
+  precio: { s: 'Precio UE', l: 'Precio total UE', u: '€', f: r => nu(r.Precio_UE_EUR_num), b: -1, log: 1 },
+  precio_nue: { s: 'Precio no UE', l: 'Precio total no UE', u: '€', f: r => nu(r.Precio_NonUE_EUR_num), b: -1, log: 1 },
+  salario: { s: 'Salario junior (est.)', l: 'Salario junior estimado (medio)', u: '€/año', f: salMed, b: 1, est: 1 },
+  vida: { s: 'Vida/mes (est.)', l: 'Coste de vida mensual estimado', u: '€/mes', f: r => nu(r.Coste_Vida_Mensual_EUR_aprox), b: -1, est: 1 },
+  recup: { s: 'Años de salario (est.)', l: 'Años de salario para pagar el coste total', u: 'años', f: r => { const c = costeTotal(r), s = salMed(r); return c == null || !s ? null : c / s; }, b: -1, est: 1, log: 1 },
+  dist: { s: 'Distancia', l: 'Distancia en línea recta', u: 'km', f: r => { const g = lugar(r); return !g || g.online ? null : km(origen, g); }, b: -1, log: 1 },
+  ects: { s: 'ECTS', l: 'Duración', u: 'ECTS', f: r => nu(r.Duracion_ECTS), b: 0 },
+  dias: { s: 'Días al cierre', l: 'Días hasta el cierre 2027-28', u: 'días', f: r => { const d = daysTo(r.Plazo_Cierre_ISO); return d == null || d < 0 ? null : d; }, b: 0, log: 1 },
+  ia: { s: 'Impacto IA', l: 'Impacto de la IA (1 bajo · 3 alto)', u: '', f: r => ({ Bajo: 1, Medio: 2, Alto: 3 }[r.Impacto_IA] ?? null), b: -1, cat: ['', 'Bajo', 'Medio', 'Alto'] }
+};
+const G = Object.assign({ x: 'coste', y: 'salario', c: 'rama', log: false, fav: true }, store.get('graf', {}));
+const hidden = new Set();
+const PAL = ['var(--r1)', 'var(--r2)', 'var(--r3)', 'var(--r4)', 'var(--r5)', 'var(--r6)', 'oklch(60% .02 260)'];
+function colorer(list) {
+  if (G.c === 'rama') return { key: r => r.Rama, groups: ['1', '2', '3', '4', '5', '6'].map(k => [k, RAMAS[k], `var(--r${k})`]) };
+  if (G.c === 'ia') return { key: r => r.Impacto_IA, groups: [['Bajo', 'IA: bajo', 'var(--ok)'], ['Medio', 'IA: medio', 'var(--warn)'], ['Alto', 'IA: alto', 'var(--bad)']] };
+  if (G.c === 'car') return { key: r => r.Caracter, groups: [['Publica', 'Pública', 'var(--r1)'], ['Privada', 'Privada', 'var(--r5)']] };
+  if (G.c === 'idioma') return { key: r => langGroup(r.Idioma), groups: LANGS.map((l, i) => [l, l, PAL[i]]) };
+  const cnt = {}; list.forEach(r => cnt[r.Pais] = (cnt[r.Pais] || 0) + 1);
+  const top = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a]).slice(0, 6);
+  return { key: r => top.includes(r.Pais) ? r.Pais : 'Otros', groups: [...top.map((p, i) => [p, p, PAL[i]]), ['Otros', 'Otros países', PAL[6]]] };
+}
+function fmtV(m, v) {
+  if (v == null) return '—';
+  if (m.cat) return m.cat[Math.round(v)] || v;
+  if (m.u === '€' || m.u === '€/año' || m.u === '€/mes') return (v === 0 && m.u === '€' ? 'Gratis' : nf.format(Math.round(v)) + ' ' + m.u);
+  if (m.u === 'años') return v.toLocaleString('es-ES', { maximumFractionDigits: 1 }) + ' años';
+  return nf.format(Math.round(v)) + (m.u ? ' ' + m.u : '');
+}
+const tickFmt = v => v >= 1e6 ? (v / 1e6).toLocaleString('es-ES', { maximumFractionDigits: 1 }) + ' M' : v >= 1e3 ? (v / 1e3).toLocaleString('es-ES', { maximumFractionDigits: 1 }) + ' k' : v.toLocaleString('es-ES', { maximumFractionDigits: 1 });
+function scale(vals, m, a, b) {
+  const lg = G.log && m.log, tf = v => lg ? Math.log10(v + 1) : v;
+  let lo = Math.min(...vals), hi = Math.max(...vals);
+  if (m.cat) { lo = 0.5; hi = 3.5; }
+  if (lo === hi) { lo -= 1; hi += 1; }
+  let tl = tf(lo), th = tf(hi); const pad = (th - tl) * 0.04; if (!m.cat) { tl -= pad; th += pad; if (!lg && lo >= 0 && tl < 0) tl = Math.min(0, tl); }
+  const s = v => a + (tf(v) - tl) / (th - tl) * (b - a);
+  let ticks;
+  if (m.cat) ticks = [1, 2, 3];
+  else if (lg) { ticks = [0]; for (let p = 1; p <= 1e7; p *= 10) for (const k of [1, 2, 5]) { const t = p * k; if (t >= lo && t <= hi * 1.05) ticks.push(t); } if (ticks.length > 8) ticks = ticks.filter(t => t === 0 || /^1/.test(String(t))); }
+  else { const span = hi - lo, st = Math.pow(10, Math.floor(Math.log10(span / 5))), step = [1, 2, 2.5, 5, 10].map(k => k * st).find(x => span / x <= 6); ticks = []; for (let t = Math.ceil(lo / step) * step; t <= hi; t += step) ticks.push(+t.toFixed(6)); }
+  return { s, ticks, tf, lg };
+}
+function hash(k) { let h = 0; for (let i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) | 0; return h; }
+function renderChart() {
+  if (!$('#g_x').options.length) {
+    const opts = Object.entries(METRICS).map(([k, m]) => `<option value="${k}">${esc(m.l)}${m.est ? ' (est.)' : ''}</option>`).join('');
+    $('#g_x').innerHTML = opts; $('#g_y').innerHTML = opts;
+    $('#g_o').innerHTML = (origen.custom ? `<option value="__mi">Mi ubicación</option>` : '') + ORIG.map(o => `<option>${esc(o[0])}</option>`).join('');
+  }
+  $('#g_x').value = G.x; $('#g_y').value = G.y; $('#g_c').value = G.c; $('#g_log').checked = G.log; $('#g_fav').checked = G.fav;
+  $('#g_o').value = origen.custom ? '__mi' : origen.n;
+  const mx = METRICS[G.x], my = METRICS[G.y], list = filtered(), col = colorer(list);
+  const pts = [], miss = { n: 0 };
+  for (const r of list) { const x = mx.f(r), y = my.f(r); if (x == null || y == null) { miss.n++; continue; } pts.push({ r, x, y, g: col.key(r), k: keyOf(r) }); }
+  const vis = pts.filter(p => !hidden.has(p.g));
+  const fig = $('#chart'), W = Math.max(320, fig.clientWidth - 12), H = Math.round(Math.min(600, Math.max(320, W * 0.6)));
+  const narrow = W < 560, M = { l: narrow ? 62 : 70, r: 12, t: 14, b: 46 };
+    const lab = (m, axis) => esc(narrow ? m.s : m.l) + (m.u && !narrow ? ' (' + esc(m.u) + ')' : '') + (m.b ? (axis === 'x' ? (m.b < 0 ? '  ← mejor' : '  mejor →') : (m.b > 0 ? '  mejor →' : '  ← mejor')) : '');
+  const tip = $('#ctip');
+  if (!vis.length) { fig.innerHTML = '<div class="empty" style="margin:6px">No hay programas con datos en los dos ejes elegidos. Cambia los ejes o los filtros.</div>'; fig.appendChild(tip); }
+  else {
+    const SX = scale(vis.map(p => p.x), mx, M.l, W - M.r), SY = scale(vis.map(p => p.y), my, H - M.b, M.t);
+    const med = a => { const s = [...a].sort((x, y) => x - y), n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; };
+    const mxv = med(vis.map(p => p.x)), myv = med(vis.map(p => p.y)), cx = SX.s(mxv), cy = SY.s(myv);
+    let zone = '';
+    if (mx.b && my.b) {
+      const x0 = mx.b < 0 ? M.l : cx, x1 = mx.b < 0 ? cx : W - M.r, y0 = my.b > 0 ? M.t : cy, y1 = my.b > 0 ? cy : H - M.b;
+      zone = `<rect class="zone" x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}"/><text class="zlabel" x="${mx.b < 0 ? M.l + 8 : W - M.r - 8}" y="${my.b > 0 ? M.t + 16 : H - M.b - 8}" text-anchor="${mx.b < 0 ? 'start' : 'end'}">Zona más favorable</text>`;
+    }
+    const gmap = Object.fromEntries(col.groups.map(g => [g[0], g[2]]));
+    const order = [...vis].sort((a, b) => (S.favs.has(a.k) ? 1 : 0) - (S.favs.has(b.k) ? 1 : 0));
+    const circles = order.map((p, i) => { const h = hash(p.k), jx = ((h & 255) / 255 - .5) * 5, jy = (((h >> 8) & 255) / 255 - .5) * 5, fv = G.fav && S.favs.has(p.k);
+      return `<circle class="pt${fv ? ' fav' : ''}" data-i="${vis.indexOf(p)}" cx="${(SX.s(p.x) + jx).toFixed(1)}" cy="${(SY.s(p.y) + jy).toFixed(1)}" r="${fv ? 7 : W < 500 ? 4.5 : 5.5}" fill="${gmap[p.g] || PAL[6]}"/>`; }).join('');
+    fig.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Gráfico de dispersión: ${esc(mx.l)} frente a ${esc(my.l)}">
+      <g class="grid">${SX.ticks.map(t => `<line x1="${SX.s(t)}" x2="${SX.s(t)}" y1="${M.t}" y2="${H - M.b}"/>`).join('')}${SY.ticks.map(t => `<line y1="${SY.s(t)}" y2="${SY.s(t)}" x1="${M.l}" x2="${W - M.r}"/>`).join('')}</g>
+      ${zone}<line class="med" x1="${cx}" x2="${cx}" y1="${M.t}" y2="${H - M.b}"/><line class="med" y1="${cy}" y2="${cy}" x1="${M.l}" x2="${W - M.r}"/>
+      <g class="axis">${SX.ticks.map(t => `<text x="${SX.s(t)}" y="${H - M.b + 16}" text-anchor="middle">${esc(mx.cat ? mx.cat[t] : tickFmt(t))}</text>`).join('')}${SY.ticks.map(t => `<text x="${M.l - 6}" y="${SY.s(t) + 4}" text-anchor="end">${esc(my.cat ? my.cat[t] : tickFmt(t))}</text>`).join('')}</g>
+      <text class="alabel" x="${(M.l + W - M.r) / 2}" y="${H - 8}" text-anchor="middle">${lab(mx, 'x')}</text>
+      <text class="alabel" transform="translate(14 ${(M.t + H - M.b) / 2}) rotate(-90)" text-anchor="middle">${lab(my, 'y')}</text>
+      ${circles}</svg>`;
+    fig.appendChild(tip);
+    fig.onmousemove = e => { const c = e.target.closest('circle.pt'); if (!c) { tip.hidden = true; return; } const p = vis[+c.dataset.i], r = p.r, g = G.x === 'dist' || G.y === 'dist' ? lugar(r) : null;
+      tip.innerHTML = `<b>${esc(r.Nombre_Master)}</b>${esc(r.Universidad)} · ${esc(r.Pais)}<br>${esc(mx.l)}: <b style="display:inline">${esc(fmtV(mx, p.x))}</b><br>${esc(my.l)}: <b style="display:inline">${esc(fmtV(my, p.y))}</b>${g && g.aprox ? '<br><i>Distancia aproximada (capital del país)</i>' : g ? `<br>Sede tomada: ${esc(g.n)}` : ''}`;
+      tip.hidden = false; const fr = fig.getBoundingClientRect(); let x = e.clientX - fr.left + 14, y = e.clientY - fr.top + 14; if (x + 300 > fr.width) x = e.clientX - fr.left - 300; tip.style.left = Math.max(4, x) + 'px'; tip.style.top = y + 'px'; };
+    fig.onmouseleave = () => tip.hidden = true;
+    fig.onclick = e => { const c = e.target.closest('circle.pt'); if (c) openDetail(vis[+c.dataset.i].k); };
+    // mejores: percentil en dirección favorable, distancia a la esquina ideal
+    if (mx.b && my.b) {
+      const rank = (arr, v, dir) => { const below = arr.filter(a => dir > 0 ? a < v : a > v).length; return below / Math.max(1, arr.length - 1); };
+      const xs = vis.map(p => p.x), ys = vis.map(p => p.y);
+      const sc = vis.map(p => ({ p, d: Math.hypot(1 - rank(xs, p.x, mx.b), 1 - rank(ys, p.y, my.b)) })).sort((a, b) => a.d - b.d).slice(0, 10);
+      $('#bestWrap').hidden = false;
+      $('#bestTitle').textContent = 'Los 10 más cerca de la zona favorable';
+      $('#bestList').innerHTML = sc.map(({ p }) => `<li data-key="${esc(p.k)}"><div><b>${esc(p.r.Nombre_Master)}</b><br><span>${esc(p.r.Universidad)} · ${esc(p.r.Pais)}${dudoso(p.r) ? ' · dudoso' : ''}</span></div><div class="v">${esc(fmtV(mx, p.x))}<br>${esc(fmtV(my, p.y))}</div></li>`).join('');
+    } else $('#bestWrap').hidden = true;
+  }
+  $('#cLegend').innerHTML = col.groups.map(([k, l, c]) => `<button data-g="${esc(k)}" aria-pressed="${!hidden.has(k)}"><i style="background:${c}"></i>${esc(l)} <small class="muted">${pts.filter(p => p.g === k).length}</small></button>`).join('');
+  const est = [mx, my].some(m => m.est), aprox = (G.x === 'dist' || G.y === 'dist') ? vis.filter(p => { const g = lugar(p.r); return g && g.aprox; }).length : 0;
+  $('#chartNote').innerHTML = `${nf.format(vis.length)} programas en el gráfico${miss.n ? ` · ${nf.format(miss.n)} no aparecen porque les falta el dato de algún eje` : ''}${G.x === 'dist' || G.y === 'dist' ? ` · distancia desde ${esc(origen.n)} hasta la primera sede citada; los online no aparecen${aprox ? ` y ${aprox} usan la capital del país (sede no reconocida)` : ''}` : ''}. ${est ? 'Salarios y coste de vida son <b>estimaciones orientativas</b>, no datos verificados; el coste total suma la matrícula UE y 12 meses de vida por cada 60 ECTS. ' : ''}Las líneas discontinuas marcan la mediana. Pasa el ratón por un punto para ver el programa y pulsa para abrir su ficha.`;
+}
+['g_x', 'g_y', 'g_c'].forEach(id => $('#' + id).addEventListener('change', e => { G[id.slice(2)] = e.target.value; if (id === 'g_c') hidden.clear(); store.set('graf', G); renderChart(); }));
+$('#g_log').addEventListener('change', e => { G.log = e.target.checked; store.set('graf', G); renderChart(); });
+$('#g_fav').addEventListener('change', e => { G.fav = e.target.checked; store.set('graf', G); renderChart(); });
+$('#g_o').addEventListener('change', e => { if (e.target.value === '__mi') return; const o = ORIG.find(x => x[0] === e.target.value); if (o) { origen = { n: o[0], lat: o[1], lon: o[2] }; store.set('origen', origen); $('#g_x').innerHTML = ''; renderChart(); } });
+$('#g_geo').addEventListener('click', () => {
+  if (!navigator.geolocation) { toast('Tu navegador no permite obtener la ubicación.'); return; }
+  navigator.geolocation.getCurrentPosition(p => { origen = { n: 'tu ubicación', lat: p.coords.latitude, lon: p.coords.longitude, custom: true }; store.set('origen', origen); $('#g_x').innerHTML = ''; renderChart(); toast('Distancias calculadas desde tu ubicación'); }, () => toast('No se pudo obtener tu ubicación.'));
+});
+$('#cLegend').addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (!b) return; const g = b.dataset.g; hidden.has(g) ? hidden.delete(g) : hidden.add(g); renderChart(); });
+$('#bestList').addEventListener('click', e => { const li = e.target.closest('[data-key]'); if (li) openDetail(li.dataset.key); });
+let rzT; window.addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(() => { if (S.view === 'grafico') renderChart(); }, 150); });
+
 /* ---------- navegación ---------- */
 function go(v) {
   S.view = v;
   $$('.tabs [role=tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.view === v));
   $$('.view').forEach(s => s.hidden = s.id !== 'v_' + v);
-  if (v === 'explorar') renderExplore(); if (v === 'plazos') renderPlazos(); if (v === 'comparar') renderCmp(); if (v === 'cobertura') renderCob(); if (v === 'novedades') renderNews();
+  const ex = document.querySelector('#v_' + v + ' .explore'); if (ex && $('#rail').parentNode !== ex) ex.prepend($('#rail'));
+  if (v === 'explorar') renderExplore(); if (v === 'plazos') renderPlazos(); if (v === 'grafico') { renderFilters(); renderChart(); } if (v === 'comparar') renderCmp(); if (v === 'cobertura') renderCob(); if (v === 'novedades') renderNews();
   history.replaceState(null, '', '#' + v); window.scrollTo(0, 0);
 }
 $$('.tabs [role=tab]').forEach(b => b.addEventListener('click', () => { if (!S.rows.length) return; go(b.dataset.view); }));
@@ -429,7 +560,7 @@ $('#themeBtn').addEventListener('click', () => {
 let tT; function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(tT); tT = setTimeout(() => t.classList.remove('show'), 3200); }
 
 /* ---------- arranque ---------- */
-const hv = location.hash.slice(1); if (['explorar', 'plazos', 'comparar', 'cobertura', 'novedades'].includes(hv)) S.view = hv;
+const hv = location.hash.slice(1); if (['explorar', 'grafico', 'plazos', 'comparar', 'cobertura', 'novedades'].includes(hv)) S.view = hv;
 $$('.view').forEach(s => s.hidden = true); setLive('busy', 'Cargando…');
 checkRemote(true).then(() => { if (S.rows.length) startPolling(); });
 })();

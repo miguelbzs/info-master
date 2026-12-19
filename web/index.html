@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@500;600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=202612191004">
+<link rel="stylesheet" href="styles.css?v=202612191019">
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -21,6 +21,7 @@
   </div>
   <nav class="tabs" role="tablist" aria-label="Vistas">
     <button role="tab" data-view="explorar" aria-selected="true">Explorar</button>
+    <button role="tab" data-view="grafico">Gráfico</button>
     <button role="tab" data-view="plazos">Plazos</button>
     <button role="tab" data-view="comparar">Comparar <span class="badge" id="cmpCount" hidden>0</span></button>
     <button role="tab" data-view="cobertura">Cobertura</button>
@@ -107,7 +108,7 @@
 
     <div class="results">
       <div class="reshead">
-        <button class="btn only-m" id="openRail">Filtros <span class="badge" id="fCount" hidden></span></button>
+        <button class="btn only-m openRail" id="openRail">Filtros <span class="badge" id="fCount" hidden></span></button>
         <p id="resCount" aria-live="polite"></p>
         <div class="resctl">
           <label class="sr" for="f_sort">Ordenar</label>
@@ -134,11 +135,44 @@
 
 <!-- ======== PLAZOS ======== -->
 <section class="view" id="v_plazos" hidden>
-  <div class="vhead">
-    <h1>Calendario de plazos 2027-28</h1>
-    <p class="lead">Cierres de solicitud publicados para un solicitante UE, de los programas que pasan tus filtros de «Explorar». <span id="plazoNote"></span></p>
+  <div class="explore">
+    <div class="results">
+      <div class="vhead">
+        <h1>Calendario de plazos 2027-28</h1>
+        <p class="lead">Cierres de solicitud publicados para un solicitante UE, de los programas que pasan los filtros. <span id="plazoNote"></span></p>
+      </div>
+      <button class="btn only-m openRail" style="margin-bottom:12px">Filtros</button>
+      <div id="timeline" class="timeline"></div>
+    </div>
   </div>
-  <div id="timeline" class="timeline"></div>
+</section>
+
+<!-- ======== GRÁFICO ======== -->
+<section class="view" id="v_grafico" hidden>
+  <div class="explore">
+    <div class="results">
+      <div class="chartctl">
+        <label>Eje horizontal<select id="g_x"></select></label>
+        <label>Eje vertical<select id="g_y"></select></label>
+        <label>Color<select id="g_c">
+          <option value="rama">Rama</option><option value="ia">Impacto de la IA</option><option value="idioma">Idioma</option><option value="car">Pública / privada</option><option value="pais">País</option>
+        </select></label>
+        <label>Distancia desde<span class="orig"><select id="g_o"></select><button class="icon" id="g_geo" title="Usar mi ubicación" aria-label="Usar mi ubicación"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/><circle cx="12" cy="12" r="7.5"/></svg></button></span></label>
+        <div class="chartchk">
+          <label class="chk"><input type="checkbox" id="g_log"> Escala logarítmica</label>
+          <label class="chk"><input type="checkbox" id="g_fav" checked> Resaltar favoritos</label>
+          <button class="btn only-m openRail">Filtros</button>
+        </div>
+      </div>
+      <figure class="chart" id="chart"><div class="maptip" id="ctip" hidden></div></figure>
+      <div class="clegend" id="cLegend"></div>
+      <p class="hint" id="chartNote"></p>
+      <div class="bestwrap" id="bestWrap">
+        <h2 id="bestTitle">Más cerca de la zona favorable</h2>
+        <ol class="best" id="bestList"></ol>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- ======== COMPARAR ======== -->
@@ -189,7 +223,8 @@
 </aside>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="europa.js?v=202612191004"></script>
-<script src="app.js?v=202612191004"></script>
+<script src="ciudades.js?v=202612191019"></script>
+<script src="europa.js?v=202612191019"></script>
+<script src="app.js?v=202612191019"></script>
 </body>
 </html>

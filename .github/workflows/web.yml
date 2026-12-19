@@ -4,7 +4,7 @@ name: Publicar web
 on:
   push:
     branches: [main]
-    paths: ['web/**', '.github/workflows/web.yml']
+    paths: ['web/**', 'data/BASE_DATOS_MASTERS_EUROPA.csv', 'scripts/geocodificar_ciudades.js', '.github/workflows/web.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -21,6 +21,13 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Coordenadas de las ciudades (GeoNames) para el gráfico de distancias
+        run: |
+          npm i --no-save --no-package-lock all-the-cities@3.1.0
+          node scripts/geocodificar_ciudades.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
