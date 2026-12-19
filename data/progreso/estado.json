@@ -13,11 +13,11 @@
     },
     {
       "pais": "Portugal",
-      "estado": "pendiente",
-      "inicio": null,
+      "estado": "en_curso",
+      "inicio": "2026-12-19",
       "fin": null,
-      "universidades_censadas": null,
-      "universidades_revisadas": 0
+      "universidades_censadas": 89,
+      "universidades_revisadas": 78
     },
     {
       "pais": "Francia",

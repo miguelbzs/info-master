@@ -330,3 +330,15 @@ Cierre aplicable a un solicitante UE (`Plazo_Cierre_ISO`). ★ = está en `data/
    - 1-2 híbridas joya: Aalto Acoustics, Chalmers CAS.
    - Reino Unido solo si el objetivo es *quant* en Londres o hay financiación.
 7. **Antes de solicitar**, verifica las celdas "No publicado", sobre todo los plazos sin año y los precios no UE.
+
+## f) Países completados
+
+### España (completado 2026-12-19 · 99/99 universidades · 325 programas)
+- **Mejor calidad/precio (públicas, precios oficiales de máster ~0,8-2,7 k€ el programa):** Matemáticas (US, UGR, 821 €), Estadística Aplicada (UGR, 821 €), Advanced Mathematics and Mathematical Engineering (UPC, 1.162 €), Matemática Avanzada (UB+UAB, 1.162 €), Modelización Matemática y Análisis Avanzado de Datos Multivariantes (USAL, 1.572 €), Ciencias Actuariales y Financieras (UMA, 1.642 €), Matemática Aplicada y Computacional (UC3M, 2.701 €). Las tasas son las del curso 2026-27 salvo que se diga otra cosa en la fila.
+- **Privadas de interés añadidas esta semana:** Comillas (IA Aplicada, 15.914 €, cierre 2027-07-12), Esade-URL (Business Analytics, 39.000 €, admisión continua), La Salle-URL (MSc in AI, en inglés), Mondragon (Finanzas Cuantitativas). Varias privadas online (UNIR, VIU, UEV) no publican precio ni cierre.
+- **Plazos 2027-28 más próximos:** Erasmus Mundus Tecnología Geoespacial (UJI, 2027-01-07), BSE (Economics and Finance, Data Science, Specialized Economic Analysis, 2027-01-15), UPF (Investigación en Economía, Finanzas y Gestión, 2027-01-15), UC3M Matemática Aplicada y Computacional (2027-01-31). La mayoría de públicas no ha publicado aún su calendario 2027-28.
+
+### Suecia (completado 2026-12-19 · 50/50 instituciones · 72 programas)
+- **Gratis para ciudadanos UE** (sin matrícula ni tasa de solicitud); todos los programas de la ronda nacional de otoño 2027 en universityadmissions.se **cierran el 2027-01-15** (ronda abierta desde 2026-10-16) e inician el 2027-08-30.
+- **Mejores opciones:** Mathematics / Mathematical Statistics (Lund, Uppsala, Estocolmo, Chalmers, KTH), Statistics and Machine Learning (Linköping) y, entre las nuevas de esta semana, **Engineering Mathematics** y **Financial Engineering** de Mälardalen (Västerås; plaza garantizada si se cumplen requisitos) y **Statistics – Statistical Modelling and Data Science** de Örebro (vía de acceso explícita con 60 créditos de matemáticas + 30 de estadística; solo 5 plazas internacionales).
+- **Aviso:** al ser una única ronda nacional con cierre el 15 de enero, la solicitud sueca debe prepararse ya (expediente, título o certificado de estudios en curso, certificado de inglés English 6).
