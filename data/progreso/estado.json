@@ -29,11 +29,11 @@
     },
     {
       "pais": "Italia",
-      "estado": "pendiente",
-      "inicio": null,
+      "estado": "en_curso",
+      "inicio": "2026-12-21",
       "fin": null,
-      "universidades_censadas": null,
-      "universidades_revisadas": 0
+      "universidades_censadas": 102,
+      "universidades_revisadas": 2
     },
     {
       "pais": "Alemania",
