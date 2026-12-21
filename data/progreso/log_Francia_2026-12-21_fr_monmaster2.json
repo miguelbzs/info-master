@@ -1,0 +1,12 @@
+{
+ "nuevos": [
+  "[resto_europa.csv] Université Paris sciences et lettres | Master Mathématiques et applications",
+  "[resto_europa.csv] Université Paris-Panthéon-Assas | Master Économétrie, statistiques"
+ ],
+ "actualizados": [],
+ "duplicados": [
+  "('Université Paris sciences et lettres', 'Master Informatique – parcours Informatique, Décision, Données / IDD (M1)') ≈ ['Université Paris sciences et lettres | Master Informatique – parcours Informatique, Décision, Données / IDD (M1)']"
+ ],
+ "errores": [],
+ "descartados": []
+}
