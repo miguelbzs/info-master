@@ -1,0 +1,20 @@
+{
+ "nuevos": [
+  "[resto_europa.csv] École nationale de la statistique et de l'analyse de l'information (ENSAI) | Master for Smart Data Science",
+  "[resto_europa.csv] École nationale de la statistique et de l'analyse de l'information (ENSAI) | Master in Data Science for Public Decision Making (M2, EMOS)",
+  "[resto_europa.csv] Conservatoire national des arts et métiers | Master Actuariat",
+  "[resto_europa.csv] Conservatoire national des arts et métiers | Master Mathématiques appliquées, statistique – parcours Science des données",
+  "[resto_europa.csv] Université Paris-Saclay | Master Informatique – Artificial Intelligence (M1/M2)",
+  "[resto_europa.csv] Skema Business School | MSc in Financial Markets and Investments"
+ ],
+ "actualizados": [],
+ "duplicados": [],
+ "errores": [],
+ "descartados": [
+  "École nationale de la statistique et de l'analyse de l'information (ENSAI): Mastère Spécialisé Science des données pour la Connaissance Client — mastère spécialisé, no máster oficial; pide 300 ECTS",
+  "École nationale de la statistique et de l'analyse de l'information (ENSAI): Civil Servant Program — formación de funcionarios del INSEE por oposición",
+  "Skema Business School: Otros 26 programas de su catálogo en Campus France — gestión, marketing o finanzas corporativas sin base cuantitativa (por el título)",
+  "École spéciale de mécanique et d'électricité: MSc in Artificial Intelligence and Design for Engineering — IA aplicada al diseño de ingeniería, pide programación; sin base matemática (Campus France, tie3948)",
+  "École spéciale de mécanique et d'électricité: M2 in Cybersecurity / Smart & Secure Devices — ingeniería, sin base matemática"
+ ]
+}
