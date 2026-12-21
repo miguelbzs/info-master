@@ -1,0 +1,29 @@
+{
+ "nuevos": [
+  "[resto_europa.csv] Universidade do Minho | Mestrado em Bioinformática (Master in Bioinformatics)",
+  "[resto_europa.csv] Universidade da Beira Interior (UBI) | Mestrado em Matemática e Aplicações (2º Ciclo em Matemática e Aplicações)",
+  "[resto_europa.csv] Universidade de Aveiro | Mestrado em Matemática e Aplicações (Master in Mathematics and Applications)",
+  "[resto_europa.csv] Universidade de Aveiro | Mestrado em Ciência de Dados (Master in Data Science)",
+  "[resto_europa.csv] Universidade de Aveiro | Mestrado em Engenharia Computacional (Master in Computational Engineering)"
+ ],
+ "actualizados": [],
+ "duplicados": [],
+ "errores": [],
+ "descartados": [
+  "Universidade do Minho (UMinho): Engenharia e Ciência de Dados — idioma: portugués («Language of Instruction: Portuguese»)",
+  "Universidade do Minho (UMinho): Economia — economía general, sin perfil de econometría o economía matemática",
+  "ISCTE – Instituto Universitário de Lisboa (Iscte): Ciência de Dados — idioma: portugués (ficha oficial)",
+  "ISCTE – Instituto Universitário de Lisboa (Iscte): Inteligência Artificial — idioma: portugués (ficha oficial, https://iscte-iul.pt/programmes/degree/0450)",
+  "ISCTE – Instituto Universitário de Lisboa (Iscte): Matemática Computacional Aplicada — idioma: portugués (ficha oficial; 100 % a distancia, https://www.iscte-iul.pt/cursos/curso/0531)",
+  "ISCTE – Instituto Universitário de Lisboa (Iscte): Economia, Economia Monetária e Financeira, Finanças — no figuran como impartidos en inglés en el listado oficial",
+  "ISCTE – Instituto Universitário de Lisboa (Iscte): Economia Política — en inglés, pero sin base cuantitativa",
+  "Universidade da Beira Interior (UBI): Economia — economía general, sin perfil de econometría o economía matemática",
+  "Universidade da Beira Interior (UBI): Engenharia Informática — informática sin núcleo matemático",
+  "Universidade do Algarve (UAlg): Finance — idioma: portugués («fully taught in Portuguese», ficha oficial)",
+  "Universidade do Algarve (UAlg): Informatics Engineering — informática sin núcleo matemático",
+  "Universidade do Algarve (UAlg): Ensino da Matemática — profesorado",
+  "Universidade Católica Portuguesa (UCP): Business Economics (Católica Porto) — en inglés, pero orientado a gestión y para graduados en economía, gestión e ingeniería",
+  "Universidade de Aveiro (UA): Estatística Médica — sin ficha oficial localizada (solo agregador); acreditado por la A3ES. Revisar si se publica",
+  "Universidade de Aveiro (UA): Informática y Economía — sin núcleo matemático / economía general"
+ ]
+}
