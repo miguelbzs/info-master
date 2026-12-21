@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-19",
+  "actualizado": "2026-12-21",
   "alcance": "UE + EEE + Reino Unido + Suiza (32 países)",
   "nota": "estado: pendiente | en_curso | completado. Lo actualiza la investigación diaria.",
   "paises": [
@@ -17,7 +17,7 @@
       "inicio": "2026-12-19",
       "fin": null,
       "universidades_censadas": 89,
-      "universidades_revisadas": 78
+      "universidades_revisadas": 83
     },
     {
       "pais": "Francia",

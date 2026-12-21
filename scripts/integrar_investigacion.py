@@ -27,7 +27,7 @@ def norm(s):
     s = re.sub(r"\b(master|masters|máster|degree|universitario|universitari|in|en|de|del|la|el|y|and|of|the|s|erasmus|mundus|mu)\b", " ", s)
     return " ".join(re.sub(r"[^a-z0-9 ]", " ", s).split())
 
-STOP = {"universidad","universitat","universidade","university","universite","universita","degli","studi","coord","coordinadora","consorcio","otras","internacional","politecnica","politecnico","universitet","universitetet","hogskolan","hogskola","tekniska","institute","technology","royal","school","college","stiftelsen"}
+STOP = {"economics","economia","business","management","faculdade","faculty","ciencias","lisbon","lisboa","universidad","universitat","universidade","university","universite","universita","degli","studi","coord","coordinadora","consorcio","otras","internacional","politecnica","politecnico","universitet","universitetet","hogskolan","hogskola","tekniska","institute","technology","royal","school","college","stiftelsen"}
 def toks(u):
     a = set(re.findall(r"\b[A-Z][A-Za-z0-9/]{1,9}\b", u)) - {"UE"}
     a = {x for x in a if x.isupper() or "/" in x}

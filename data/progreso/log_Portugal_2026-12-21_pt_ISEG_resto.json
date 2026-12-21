@@ -1,0 +1,15 @@
+{
+ "nuevos": [
+  "[resto_europa.csv] ISEG – Lisbon School of Economics & Management (ULisboa) | Master in Economics",
+  "[resto_europa.csv] ISEG – Lisbon School of Economics & Management (ULisboa) | Master in Finance"
+ ],
+ "actualizados": [],
+ "duplicados": [],
+ "errores": [],
+ "descartados": [
+  "Universidade de Lisboa (ULisboa): Quantitative Methods for Decision Making in Economics and Business (ISEG) — idioma: portugués (lista de másteres en portugués de ISEG)",
+  "Universidade de Lisboa (ULisboa): International Economics and European Studies; Economics and Public Policy (ISEG) — idioma: portugués",
+  "Universidade de Lisboa (ULisboa): Ensino de Matemática (FCUL/IE) — fuera de ámbito: profesorado",
+  "Universidade de Lisboa (ULisboa): Informatics, Informatics Engineering, Information Security, Cognitive Science, Engineering Physics (FCUL) y Computer Science, Engineering Physics, Information Security, Industrial Engineering (IST) — no abiertos: informática, física o ingeniería sin núcleo matemático; revisar si interesa ampliar"
+ ]
+}
