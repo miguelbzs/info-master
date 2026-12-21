@@ -280,6 +280,8 @@ Cierre aplicable a un solicitante UE (`Plazo_Cierre_ISO`). ★ = está en `data/
 | 2027-01-15 | Master's Programme in Bioinformatics – Computer Science Background | Uppsala universitet | 0 € | Oficial (2026-11-28) |  |
 | 2027-01-27 | MSc in Mathematical Modelling and Scientific Computing (MMSC) | University of Oxford | No publicado | Auditoría 2026-11-27 |  |
 | 2027-01-29 | Laurea Magistrale in Stochastics and Data Science | Università degli Studi di Torino | 5.600 € | Oficial (2026-11-28) | ★ |
+| 2027-02-01 | Master in Econometrics and Empirical Economics (EEE) | Toulouse School of Economics (TSE) | No confirmado | Oficial (2026-12-21) | ★ |
+| 2027-02-01 | Statistique et Économétrie (exige francés C1) | Toulouse School of Economics (TSE) | No confirmado | Oficial (2026-12-21) |  |
 | 2027-02-02 | Master of Advanced Study (MASt) in Mathematics – Part III | University of Cambridge | No publicado | Auditoría 2026-11-27 |  |
 | 2027-02-02 | MPhil in Computational Biology | University of Cambridge | No publicado | Auditoría 2026-11-27 |  |
 | 2027-02-17 | InterMaths - Erasmus Mundus Joint Master in Interdisciplinary Mathemat | Consorcio EMJM (coordinadora: Università degli Stu | 18.000 € | Oficial (2026-11-28) | ★ |
@@ -302,6 +304,7 @@ Cierre aplicable a un solicitante UE (`Plazo_Cierre_ISO`). ★ = está en `data/
 | 2027-06-01 | MSc Data Science and Society | Tilburg University | 2.694 € | Oficial (2026-11-28) |  |
 | 2027-06-01 | Mathematical Sciences (MSc) | Universiteit Utrecht (Utrecht University) | 5.542 € | Oficial (2026-11-28) |  |
 | 2027-06-01 | Master's degree in Data Science | Università degli Studi di Padova | 5.900 € | Oficial (2026-11-28) |  |
+| 2027-06-07 | M2 Intelligence Artificielle, Systèmes, Données (IASD) – parcours Mathématiques | Université Paris Dauphine-PSL | 360 € (deducido) | Oficial (2026-12-21) | ★ |
 | 2027-06-21 | Master Mathématiques et applications – M2 Mathématiques de l'Assurance | Université Paris Dauphine-PSL | 360 € | Oficial (2026-11-28) |  |
 | 2027-06-30 | MSc in Quantum Science and Technology | Trinity College Dublin (TCD) | 11.110 € | Auditoría 2026-11-27 |  |
 | 2027-07-01 | MSc Stochastics and Financial Mathematics | Universiteit van Amsterdam (UvA) | 2.694 € | Auditoría 2026-11-27 |  |
@@ -310,7 +313,7 @@ Cierre aplicable a un solicitante UE (`Plazo_Cierre_ISO`). ★ = está en `data/
 | 2027-07-15 | M.Sc. Simulation Sciences | RWTH Aachen | 0 € | Oficial (2026-11-28) |  |
 | 2027-10-31 | Master programme Data Science | Technische Universität Wien (TU Wien) | 0 € | Auditoría 2026-11-27 |  |
 
-**Sin plazo 2027-28 publicado todavía (70 programas)**, entre ellos casi todos los españoles (suelen abrir entre febrero y abril), DTU, UCPH, MVA, TSE, Trento y los M2 de Sorbonne. Revisar a partir de enero de 2027.
+**Sin plazo 2027-28 publicado todavía (70 programas)**, entre ellos casi todos los españoles (suelen abrir entre febrero y abril), DTU, UCPH, MVA, TSE D3S, Trento y los M2 de Sorbonne. Revisar a partir de enero de 2027.
 
 ---
 
