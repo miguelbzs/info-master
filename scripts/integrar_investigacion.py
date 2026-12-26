@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
 """Integra en los bloques CSV los resultados JSON de la investigación diaria por universidad.
 Uso: python3 scripts/integrar_investigacion.py PAIS FECHA archivo1.json [archivo2.json ...]
-Cada JSON: {"codigo","universidad","nuevos":[filas 36 col],"actualizaciones":[{Universidad,Nombre_Master,campos,fuente}],
+Cada JSON: {"codigo","universidad","nuevos":[filas 36 col],"actualizaciones":[{Universidad,Nombre_Master,campos,fuente,reemplazos?,quitar_obs?}],
             "incluidos":[...],"descartados":[{programa,motivo}],"notas":...}
 - Valida columnas y vocabularios; detecta duplicados (clave exacta y nombre normalizado en toda la base).
 - Actualizaciones: solo rellena campos vacíos / 'No publicado' (nunca pisa un dato oficial).
+- "reemplazos" {columna: valor}: sustituye un dato anterior por otro OFICIAL más reciente (p. ej. un plazo de 2026-27 por el de 2027-28)
+  y anota el valor anterior en Observaciones. "quitar_obs" [prefijos]: elimina notas de Observaciones ya resueltas.
+- "parcial": true en el JSON: aplica los cambios sin marcar la universidad como revisada.
+- "conservar_censo": true: marca la revisión sin tocar las listas de incluidos y descartados del censo.
 - Marca la universidad como 'revisada' en data/progreso/universidades_<PAIS>.csv."""
 import sys, os, json, re, csv, unicodedata
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -85,18 +89,26 @@ def main():
             for c, v in u.get("campos", {}).items():
                 if c in cab and c not in ("Universidad","Nombre_Master") and vacio(x[c]) and not vacio(str(v)):
                     x[c] = str(v); hechos.append(c)
+            for c, v in u.get("reemplazos", {}).items():
+                if c in cab and c not in ("Universidad","Nombre_Master") and str(v) != x[c]:
+                    if not vacio(x[c]): x["Observaciones"] += f" | {c} anterior: {x[c][:200]}"
+                    x[c] = str(v); hechos.append(c)
+            if u.get("quitar_obs"):
+                x["Observaciones"] = " | ".join(o for o in x["Observaciones"].split(" | ") if not any(o.strip().startswith(q) for q in u["quitar_obs"]))
             if hechos:
                 x["Fecha_Verificacion"] = fecha
                 if u.get("fuente"): x["Observaciones"] = (x["Observaciones"] + f" | Actualización {fecha} ({', '.join(hechos)}): {u['fuente']}").strip(" |")
                 log["actualizados"].append(f"{k[1]}: {', '.join(hechos)}")
-        for r in cen[1:]:
+        for r in ([] if d.get("parcial") else cen[1:]):
             if r[0] == d["universidad"]:
                 r[5] = "revisada"; r[9] = fecha
+                if d.get("conservar_censo"): break  # no toca incluidos/descartados ya censados
                 r[6] = " · ".join(d.get("incluidos", [])) or "Ninguno"
                 r[7] = " · ".join(x["programa"] for x in d.get("descartados", []))
                 r[8] = " · ".join(f"{x['programa'][:40]}: {x['motivo']}" for x in d.get("descartados", []))
                 break
-        else: log["errores"].append(f"universidad no encontrada en el censo: {d['universidad']}")
+        else:
+            if not d.get("parcial"): log["errores"].append(f"universidad no encontrada en el censo: {d['universidad']}")
         log["descartados"] += [f"{d['universidad']}: {x['programa']} — {x['motivo']}" for x in d.get("descartados", [])]
     for b, (c, fs) in bloques.items(): escribir_csv(b, c, fs)
     with open(rc, "w", encoding="utf-8", newline="") as f: csv.writer(f, delimiter=";", lineterminator="\r\n").writerows(cen)
