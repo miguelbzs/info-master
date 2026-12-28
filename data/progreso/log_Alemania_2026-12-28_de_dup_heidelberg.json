@@ -1,0 +1,14 @@
+{
+ "nuevos": [
+  "[dach.csv] Rheinische Friedrich-Wilhelms-Universität Bonn | M.Sc. Economics",
+  "[dach.csv] Technische Universität Dresden | M.Sc. Mathematics",
+  "[dach.csv] Technische Universität Darmstadt | M.Sc. Mathematics"
+ ],
+ "actualizados": [
+  "Master of Science Mathematics (Mathematik): Precio_UE_EUR_num, Precio_NonUE_EUR_num, Precio_Notas",
+  "Master of Science Scientific Computing: Precio_UE_EUR_num, Precio_NonUE_EUR_num, Precio_Notas"
+ ],
+ "duplicados": [],
+ "errores": [],
+ "descartados": []
+}
