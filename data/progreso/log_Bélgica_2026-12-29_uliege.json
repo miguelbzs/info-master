@@ -1,0 +1,49 @@
+{
+ "nuevos": [
+  "[nordicos_benelux.csv] KU Leuven | Master of Mathematical Engineering",
+  "[nordicos_benelux.csv] KU Leuven | Master of Artificial Intelligence",
+  "[nordicos_benelux.csv] Universiteit Gent | Master of Science in Statistical Data Analysis",
+  "[nordicos_benelux.csv] Universiteit Gent | Master of Science in Data Science for Business",
+  "[nordicos_benelux.csv] Universiteit Gent | Master of Science in Bioinformatics",
+  "[nordicos_benelux.csv] Universiteit Gent | Master of Science in Operations Research Engineering",
+  "[nordicos_benelux.csv] Vlerick Business School | Masters in Business Analytics & AI",
+  "[nordicos_benelux.csv] Université catholique de Louvain (UCLouvain) | Master [120] en sciences mathématiques",
+  "[nordicos_benelux.csv] Université catholique de Louvain (UCLouvain) | Master [120] en statistique, orientation générale",
+  "[nordicos_benelux.csv] Université catholique de Louvain (UCLouvain) | Master [120] en statistique, orientation biostatistiques",
+  "[nordicos_benelux.csv] Université catholique de Louvain (UCLouvain) | Master [120] en science des données, orientation statistique",
+  "[nordicos_benelux.csv] Université catholique de Louvain (UCLouvain) | Master [120] en sciences actuarielles",
+  "[nordicos_benelux.csv] Université catholique de Louvain (UCLouvain) | Master [120] en science des données, orientation technologies de l'information",
+  "[nordicos_benelux.csv] Université catholique de Louvain (UCLouvain) | Master [120] : ingénieur civil en mathématiques appliquées",
+  "[nordicos_benelux.csv] Université catholique de Louvain (UCLouvain) | Master [120] : ingénieur civil en science des données",
+  "[nordicos_benelux.csv] Université libre de Bruxelles (ULB) | Master en sciences mathématiques",
+  "[nordicos_benelux.csv] Université libre de Bruxelles (ULB) | Master en sciences actuarielles",
+  "[nordicos_benelux.csv] Université de Namur (UNamur) | Master 120 en sciences mathématiques",
+  "[nordicos_benelux.csv] Université de Liège (ULiège) | Master en sciences mathématiques",
+  "[nordicos_benelux.csv] Université de Liège (ULiège) | Master en science des données (MSc in Data Science)"
+ ],
+ "actualizados": [
+  "Master of Statistics and Data Science: Plazo_Admision_ISO, Plazo_Cierre_ISO, Fecha_Inicio, Duracion_ECTS, Requisitos_Idioma, Modalidad, Prerrequisitos_Especificos, Requisitos_Acceso, GRE_GMAT, Link_Oficial",
+  "Master of Bioinformatics: Plazo_Admision_ISO, Plazo_Cierre_ISO, Fecha_Inicio, Duracion_ECTS",
+  "Master of Mathematics: Plazo_Admision_ISO, Plazo_Cierre_ISO, Fecha_Inicio",
+  "Master of Actuarial and Financial Engineering: Plazo_Admision_ISO, Plazo_Cierre_ISO, Fecha_Inicio"
+ ],
+ "duplicados": [],
+ "errores": [],
+ "descartados": [
+  "Universiteit Gent: Wiskunde — impartido en neerlandés según el registro",
+  "Universiteit Gent: Informatica — impartido en neerlandés según el registro",
+  "Universiteit Gent: Computer Science Engineering — pide grado en ingeniería informática o informática; otros títulos, con curso preparatorio",
+  "Universiteit Gent: Physics and Astronomy — Matemáticas requiere un programa preparatorio de 58 a 82 ECTS",
+  "Universiteit Gent: Banking and Finance — pide economía con base de economía financiera, análisis de inversiones y econometría",
+  "Universiteit Gent: Engineering Physics, Photonics, Silicon Photonics, Economics y resto en inglés — por el título (ingeniería, física, economía); ficha no leída",
+  "Vlerick Business School: General Management, Financial Management, Marketing, Innovation, MBA y resto — gestión sin base cuantitativa o fuera de las ramas; por el título",
+  "Von Karman Instituut voor Stromingsdynamica: Research Master in Fluid Dynamics — exige estudios de cinco años (grado de 3 años y máster de 2) en ingeniería o ciencias: no basta el grado",
+  "Université de Liège (ULiège): Sciences physiques — Matemáticas requiere un complemento de 31 a 60 ECTS",
+  "Université de Liège (ULiège): Bioinformatique et modélisation — el grado en Matemáticas no figura entre los títulos de acceso directo",
+  "Université de Liège (ULiège): Sciences spatiales — en Matemáticas solo admite con máster",
+  "Université de Liège (ULiège): Sciences économiques — Matemáticas no figura entre los títulos de acceso",
+  "Université de Liège (ULiège): Océanographie, Sciences géographiques (géomatique y global change), Sciences et gestion de l’environnement — admiten Matemáticas, pero quedan fuera de las ramas",
+  "Université de Liège (ULiège): Ingénieur civil en science des données y resto de ingenierías, Sciences informatiques — Matemáticas no figura entre los títulos de acceso directo",
+  "Université de Liège (ULiège): Resto de másteres — fuera de las ramas; condiciones de acceso leídas en el folleto oficial"
+ ]
+}
