@@ -8,6 +8,7 @@ Cada JSON: {"codigo","universidad","nuevos":[filas 36 col],"actualizaciones":[{U
 - "reemplazos" {columna: valor}: sustituye un dato anterior por otro OFICIAL más reciente (p. ej. un plazo de 2026-27 por el de 2027-28)
   y anota el valor anterior en Observaciones. "quitar_obs" [prefijos]: elimina notas de Observaciones ya resueltas.
 - "parcial": true en el JSON: aplica los cambios sin marcar la universidad como revisada.
+- "forzar": true: omite el control de nombre parecido (falsos duplicados por ciudad); la clave exacta se sigue comprobando.
 - "conservar_censo": true: marca la revisión sin tocar las listas de incluidos y descartados del censo.
 - Marca la universidad como 'revisada' en data/progreso/universidades_<PAIS>.csv."""
 import sys, os, json, re, csv, unicodedata
@@ -77,7 +78,7 @@ def main():
                 fila["Observaciones"] += f" | Cierre {fila['Plazo_Cierre_ISO']} anterior al ciclo 2027-28"; fila["Plazo_Cierre_ISO"] = ""
             k = (fila["Universidad"], fila["Nombre_Master"]); n = norm(fila["Nombre_Master"])
             tu = toks(fila["Universidad"])
-            if k in claves or (n in nombres and any((es_em(fila) and es_em(x)) or (tu & toks(x["Universidad"])) for x in nombres[n])):
+            if k in claves or (not d.get("forzar") and n in nombres and any((es_em(fila) and es_em(x)) or (tu & toks(x["Universidad"])) for x in nombres[n])):
                 log["duplicados"].append(f"{k} ≈ {[x['Universidad']+' | '+x['Nombre_Master'] for x in nombres.get(n, [])][:2]}"); continue
             b = "erasmus_mundus.csv" if es_em(fila) else BLOQUE_PAIS.get(re.sub(r"^Multipaís \((\w+).*", r"\1", fila["Pais"]), "resto_europa.csv")
             bloques[b][1].append(fila); claves[k] = (b, fila); nombres.setdefault(n, []).append(fila)
