@@ -41,15 +41,15 @@
       "inicio": "2026-12-28",
       "fin": null,
       "universidades_censadas": 392,
-      "universidades_revisadas": 377
+      "universidades_revisadas": 386
     },
     {
       "pais": "Países Bajos",
-      "estado": "pendiente",
-      "inicio": null,
+      "estado": "en_curso",
+      "inicio": "2026-12-29",
       "fin": null,
-      "universidades_censadas": null,
-      "universidades_revisadas": 0
+      "universidades_censadas": 88,
+      "universidades_revisadas": 56
     },
     {
       "pais": "Bélgica",

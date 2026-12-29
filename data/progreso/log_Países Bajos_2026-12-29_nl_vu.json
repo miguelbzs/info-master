@@ -1,0 +1,34 @@
+{
+ "nuevos": [
+  "[nordicos_benelux.csv] Tinbergen Institute (Erasmus Universiteit Rotterdam, UvA y VU Amsterdam, título conjunto) | Research Master Business Data Science",
+  "[nordicos_benelux.csv] Radboud Universiteit Nijmegen | MSc Mathematics",
+  "[nordicos_benelux.csv] Rijksuniversiteit Groningen | MSc Mathematics",
+  "[nordicos_benelux.csv] Rijksuniversiteit Groningen | MSc Applied Mathematics",
+  "[nordicos_benelux.csv] Rijksuniversiteit Groningen | MSc Systems and Control",
+  "[nordicos_benelux.csv] Rijksuniversiteit Groningen | MSc Econometrics, Operations Research and Actuarial Studies",
+  "[nordicos_benelux.csv] Rijksuniversiteit Groningen | MSc Artificial Intelligence",
+  "[nordicos_benelux.csv] Technische Universiteit Eindhoven | MSc Industrial and Applied Mathematics",
+  "[nordicos_benelux.csv] Technische Universiteit Eindhoven | MSc Data Science and Artificial Intelligence",
+  "[nordicos_benelux.csv] Universiteit Maastricht | MSc Responsible Data Science",
+  "[nordicos_benelux.csv] Universiteit Maastricht | MSc Econometrics and Operations Research",
+  "[nordicos_benelux.csv] Universiteit Twente | MSc Applied Mathematics",
+  "[nordicos_benelux.csv] Universiteit van Amsterdam (UvA) | MSc Quantum Computer Science",
+  "[nordicos_benelux.csv] Universiteit van Amsterdam (UvA) | MSc Computational Science (título conjunto UvA-VU)",
+  "[nordicos_benelux.csv] Universiteit van Amsterdam (UvA) | MSc Logic",
+  "[nordicos_benelux.csv] Vrije Universiteit Amsterdam | MSc Business Analytics"
+ ],
+ "actualizados": [],
+ "duplicados": [
+  "('Universiteit van Amsterdam (UvA)', 'MSc Mathematics') ≈ ['Radboud Universiteit Nijmegen | MSc Mathematics', 'Rijksuniversiteit Groningen | MSc Mathematics']",
+  "('Vrije Universiteit Amsterdam', 'MSc Mathematics') ≈ ['Radboud Universiteit Nijmegen | MSc Mathematics', 'Rijksuniversiteit Groningen | MSc Mathematics']",
+  "('Vrije Universiteit Amsterdam', 'MSc Econometrics and Operations Research') ≈ ['Universiteit Maastricht | MSc Econometrics and Operations Research']"
+ ],
+ "errores": [],
+ "descartados": [
+  "Rijksuniversiteit Groningen: Computing Science — exige grado en Informática",
+  "Rijksuniversiteit Groningen: Computational Cognitive Science — exige IA, psicología cognitiva y programación; grado en IA, Psicología o afín",
+  "Rijksuniversiteit Groningen: Physics · Applied Physics · Astronomy — dirigidos a Física; fichas no leídas",
+  "Rijksuniversiteit Groningen: Finance · Economics · Research Master in Economics and Business — economía y finanzas; fichas no leídas",
+  "Rijksuniversiteit Groningen: Resto de la oferta — registro oficial completo leído (DUO/RIO, 104 másteres); fuera de las ramas"
+ ]
+}
