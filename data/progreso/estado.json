@@ -1,7 +1,7 @@
 {
   "actualizado": "2026-12-29",
   "alcance": "UE + EEE + Reino Unido + Suiza (32 países)",
-  "nota": "estado: pendiente | en_curso | completado. Lo actualiza la investigación diaria.",
+  "nota": "estado: pendiente | en_curso | completado. Lo actualiza la investigación diaria. Bélgica: el censo solo cubre por ahora los 26 centros del registro flamenco; faltan los de la Comunidad francesa (registro oficial inaccesible el 2026-12-29).",
   "paises": [
     {
       "pais": "España",
@@ -45,19 +45,19 @@
     },
     {
       "pais": "Países Bajos",
-      "estado": "en_curso",
+      "estado": "completado",
       "inicio": "2026-12-29",
-      "fin": null,
+      "fin": "2026-12-29",
       "universidades_censadas": 88,
-      "universidades_revisadas": 72
+      "universidades_revisadas": 88
     },
     {
       "pais": "Bélgica",
-      "estado": "pendiente",
-      "inicio": null,
+      "estado": "en_curso",
+      "inicio": "2026-12-29",
       "fin": null,
-      "universidades_censadas": null,
-      "universidades_revisadas": 0
+      "universidades_censadas": 26,
+      "universidades_revisadas": 20
     },
     {
       "pais": "Luxemburgo",
