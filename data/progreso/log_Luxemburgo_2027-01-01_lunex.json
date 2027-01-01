@@ -1,0 +1,27 @@
+{
+ "nuevos": [
+  "[nordicos_benelux.csv] Université du Luxembourg (Uni.lu) | Master in Mathematics (General Mathematics / Financial Mathematics / Mathematical Modelling and Computational Sciences)",
+  "[nordicos_benelux.csv] Université du Luxembourg (Uni.lu) | Master in Actuarial Sciences",
+  "[nordicos_benelux.csv] Université du Luxembourg (Uni.lu) | Master in Data Science",
+  "[nordicos_benelux.csv] Université du Luxembourg (Uni.lu) | Master in High Performance Computing",
+  "[nordicos_benelux.csv] Université du Luxembourg (Uni.lu) | Master in Information and Computer Sciences",
+  "[nordicos_benelux.csv] Université du Luxembourg (Uni.lu) | Master in Molecular and Computational Biomedicine",
+  "[nordicos_benelux.csv] Université du Luxembourg (Uni.lu) | Master in Finance and Economics",
+  "[nordicos_benelux.csv] Université du Luxembourg (Uni.lu) | Master in Quantitative Economics and Finance"
+ ],
+ "actualizados": [],
+ "duplicados": [],
+ "errores": [],
+ "descartados": [
+  "Université du Luxembourg (Uni.lu): Master in Physics — pide grado en física o afín y haber aprobado mecánica cuántica y física estadística",
+  "Université du Luxembourg (Uni.lu): German-French-Luxembourgish Master in Physics — física e impartido en varios países; ficha no leída",
+  "Université du Luxembourg (Uni.lu): Master in Cybersecurity and Cyber Defence; Erasmus Mundus in Cybersecurity; Information System Security Management — fichas no leídas; pendientes de decidir",
+  "Université du Luxembourg (Uni.lu): Master en enseignement secondaire - mathématiques — profesorado de secundaria",
+  "Université du Luxembourg (Uni.lu): Wealth Management, Accounting and Audit, Logistics, Entrepreneurship, Technopreneurship — gestión sin base cuantitativa específica; fichas no leídas",
+  "Université du Luxembourg (Uni.lu): Ingeniería, Space Technologies, Biomedicine y másteres de Derecho — ajenos a las ramas según la lista oficial; fichas no leídas",
+  "Université du Luxembourg (Uni.lu): Humanidades, Educación y Ciencias Sociales — lista de la facultad no leída; ajena a las ramas",
+  "Luxembourg School of Business (LSB): Master in International Finance — finanzas corporativas y mercados de capitales, sin base cuantitativa específica (30.800 EUR)",
+  "Luxembourg School of Business (LSB): MBA y Master in Management — gestión",
+  "LUNEX: Másteres de fisioterapia, deporte y gestión deportiva — ajenos a las ramas según la lista oficial de programas acreditados"
+ ]
+}

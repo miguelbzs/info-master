@@ -1,7 +1,7 @@
 {
-  "actualizado": "2026-12-29",
+  "actualizado": "2027-01-01",
   "alcance": "UE + EEE + Reino Unido + Suiza (32 países)",
-  "nota": "estado: pendiente | en_curso | completado. Lo actualiza la investigación semanal. Bélgica: el censo reúne los 26 centros del registro flamenco y las 5 universidades francófonas; faltan las hautes écoles y escuelas de artes de la Comunidad francesa (registro oficial inaccesible el 2026-12-29).",
+  "nota": "estado: pendiente | en_curso | completado. Lo actualiza la investigación semanal. Bélgica: el censo reúne los 26 centros del registro flamenco y las 5 universidades francófonas; faltan las hautes écoles y escuelas de artes de la Comunidad francesa (registro oficial inaccesible el 2027-01-01).",
   "paises": [
     {
       "pais": "España",
@@ -57,22 +57,22 @@
       "inicio": "2026-12-29",
       "fin": null,
       "universidades_censadas": 31,
-      "universidades_revisadas": 24
+      "universidades_revisadas": 26
     },
     {
       "pais": "Luxemburgo",
-      "estado": "pendiente",
-      "inicio": null,
-      "fin": null,
-      "universidades_censadas": null,
-      "universidades_revisadas": 0
+      "estado": "completado",
+      "inicio": "2027-01-01",
+      "fin": "2027-01-01",
+      "universidades_censadas": 3,
+      "universidades_revisadas": 3
     },
     {
       "pais": "Suiza",
-      "estado": "pendiente",
-      "inicio": null,
+      "estado": "en_curso",
+      "inicio": "2027-01-01",
       "fin": null,
-      "universidades_censadas": null,
+      "universidades_censadas": 54,
       "universidades_revisadas": 0
     },
     {
@@ -85,11 +85,11 @@
     },
     {
       "pais": "Liechtenstein",
-      "estado": "pendiente",
-      "inicio": null,
-      "fin": null,
-      "universidades_censadas": null,
-      "universidades_revisadas": 0
+      "estado": "completado",
+      "inicio": "2027-01-01",
+      "fin": "2027-01-01",
+      "universidades_censadas": 2,
+      "universidades_revisadas": 2
     },
     {
       "pais": "Irlanda",

@@ -365,3 +365,13 @@ Cierre aplicable a un solicitante UE (`Plazo_Cierre_ISO`). ★ = está en `data/
 - **Plazos 2027-28 más próximos para un ciudadano UE:** Tinbergen, 2.ª ronda (2027-02-01; la última cierra el 2027-05-01), Logic (UvA, 2027-03-15), Quantum Information Science & Technology (Delft y Leiden, 2027-04-01) y Methodology, Statistics and Data Science (Utrecht, 2027-04-01). La mayoría cierra entre el 1 de mayo y el 1 de junio.
 - **Aviso:** Eindhoven pide a los títulos españoles 240 ECTS y una media mínima de 7,0/10 ya alcanzada al solicitar. Los másteres de econometría de Tilburg, Groningen, UvA y Erasmus piden un grado en econometría o equivalente.
 - **Límite de la revisión:** los másteres de otras disciplinas y casi todas las politécnicas se cerraron con el registro oficial, sin leer sus fichas.
+
+### Luxemburgo (completado 2027-01-01 · 3/3 centros · 8 programas, 2 de ellos «dudosos»)
+- **Precio:** todos cuestan 400 EUR por semestre, sin diferencia entre UE y no UE en las fichas: 1.600 EUR los de dos años y 800 EUR el de uno.
+- **Mejores opciones para un Grado en Matemáticas:** Mathematics (matemáticas generales, financieras, o modelización y ciencias computacionales), Data Science, Actuarial Sciences (15 plazas) y High Performance Computing. Sus fichas citan Matemáticas como titulación de acceso; los cuatro son en inglés, con nivel B2.
+- **De un año (800 EUR):** Quantitative Economics and Finance. Pide 240 ECTS, que un grado español cumple, además de GRE e inglés C1.
+- **Plazos 2027-28 para un ciudadano UE:** la solicitud abre el 2027-02-01. Cierres: Finance and Economics (2027-05-24), Quantitative Economics and Finance (2027-07-15) y el resto (2027-07-26).
+- **Límite de la revisión:** los másteres de ciberseguridad no se han leído.
+
+### Liechtenstein (completado 2027-01-01 · 2/2 centros · 1 programa «dudoso»)
+- **MSc in Innovative Finance (Universität Liechtenstein):** unos 4.066 EUR en total (CHF 950 por semestre) y cierre el 30 de junio, según el patrón anual. La web pide un grado «pertinente» sin aclarar si vale Matemáticas.

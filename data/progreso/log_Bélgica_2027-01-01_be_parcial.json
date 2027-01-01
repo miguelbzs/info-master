@@ -1,0 +1,32 @@
+{
+ "nuevos": [
+  "[nordicos_benelux.csv] Université libre de Bruxelles (ULB) | Master en statistique, orientation générale",
+  "[nordicos_benelux.csv] Université libre de Bruxelles (ULB) | Master en bioinformatique et modélisation",
+  "[nordicos_benelux.csv] Université libre de Bruxelles (ULB) | Master en sciences économiques, orientation économétrie (Research in Economics / Research in Economics and Statistics)",
+  "[nordicos_benelux.csv] Université libre de Bruxelles (ULB) | Master en sciences informatiques",
+  "[nordicos_benelux.csv] Universiteit Antwerpen | Master of Business Engineering: Financial Engineering"
+ ],
+ "actualizados": [
+  "Master en sciences mathématiques: Precio_UE_EUR_num, Precio_NonUE_EUR_num, Plazo_Cierre_ISO, Precio_Notas, Plazo_Admision_ISO",
+  "Master en sciences actuarielles: Precio_UE_EUR_num, Precio_NonUE_EUR_num, Plazo_Cierre_ISO, Precio_Notas, Plazo_Admision_ISO",
+  "Master 120 en sciences mathématiques: Precio_UE_EUR_num, Requisitos_Acceso, Precio_Notas",
+  "Master of Bioinformatics: Requisitos_Idioma, Requisitos_Acceso, Prerrequisitos_Especificos, GRE_GMAT, Nota_Min, Link_Oficial",
+  "Master of Actuarial and Financial Engineering: Requisitos_Idioma, GRE_GMAT, Requisitos_Acceso, Prerrequisitos_Especificos"
+ ],
+ "duplicados": [],
+ "errores": [],
+ "descartados": [
+  "Université libre de Bruxelles (ULB): Master de spécialisation en science des données, Big data — exige un máster previo (matemáticas, informática, estadística, ingeniería o economía)",
+  "Université libre de Bruxelles (ULB): Master en sciences physiques — con un grado en Matemáticas pide antes un programa de 60 ECTS para obtener el grado en Física",
+  "Université libre de Bruxelles (ULB): Master en cybersécurité, Conception et Analyse de Systèmes — pide grado en informática o ingeniería civil, o varias materias de informática de al menos 4 ECTS cada una; primer cuartil",
+  "Université libre de Bruxelles (ULB): Master en cybersécurité, Erasmus Mundus CYBERUS — ficha no leída; pendiente de decidir",
+  "Université libre de Bruxelles (ULB): Ingénieur civil en informatique, physicien, biomédical y otros de la politécnica — ingeniería; fichas no leídas",
+  "Université libre de Bruxelles (ULB): Master en sciences économiques, MA-INGE y MA-GEST — economía y gestión sin base cuantitativa específica; fichas no leídas",
+  "Université libre de Bruxelles (ULB): Master en sciences de la santé publique, Epidémiologie et biostatistique — ciencias de la salud; ficha no leída",
+  "Université libre de Bruxelles (ULB): Resto del catálogo — ajeno a las ramas según el título; lista oficial de másteres por facultades recorrida en parte (21 de 40 páginas), con Ciencias, Politécnica y Solvay incluidas",
+  "Université de Namur (UNamur): Master 120 en sciences informatiques — acceso directo solo con grado en informática; el resto, por expediente o con 30-60 ECTS de complementos",
+  "Université de Namur (UNamur): Master 120 en ingénieur de gestion y sciences de gestion / économiques — gestión y economía; fichas no leídas",
+  "Université de Namur (UNamur): Másteres en coorganización (9) — lista no leída; los imparten también ULB, UCLouvain o ULiège",
+  "Université de Namur (UNamur): Bioquímica, Biomedicina, Química y Farmacia — ajenos a las ramas según el catálogo oficial"
+ ]
+}
